@@ -1,12 +1,6 @@
 """Dependencies declared on handler parameters."""
 from typing import Any, Callable
-
-
-class _Dependency:
-    def __init__(self, factory: Callable[[], Any]) -> None:
-        if not callable(factory):
-            raise TypeError('dependency factory must be callable')
-        self.factory = factory
+from ._native import Dependency as _Dependency
 
 
 def Depends(factory: Callable[[], Any]) -> Any:

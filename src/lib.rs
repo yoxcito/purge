@@ -1,6 +1,7 @@
 #![allow(unused)]
 
 mod client;
+mod dependencies;
 mod enums;
 mod errors;
 mod input_file;
@@ -19,6 +20,7 @@ pub mod _native {
     fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
         let py = m.py();
         client::register(py, m)?;
+        dependencies::register(m)?;
         storage::register(m)?;
         input_file::register(m)?;
         enums::register(py, m)?;
