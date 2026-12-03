@@ -16,13 +16,13 @@ from .files import InputFile
 from .fsm import FSMContext, MemoryStorage, Storage
 from .webhook import Webhook
 from .jobs import Job, JobScheduler
+from .dependencies import Depends, _Dependency
 
 
 class Bot(Methods):
     def __init__(self, token: str, *, api_url: str = 'https://api.telegram.org',
                  request_timeout: float = 30.0, storage: Optional[Storage] = None) -> None:
         self.storage = storage
-        self._dependencies: Dict[str, Any] = {"bot": self}
         self._state_locks: WeakValueDictionary = WeakValueDictionary()
         self._bot = _Bot(token, api_url=api_url, request_timeout=request_timeout)
 
@@ -60,23 +60,26 @@ class Bot(Methods):
         async with lock:
             await self._bot.feed_update(update)
 
-    def provide(self, name: str, value: Any) -> None:
-        if not name.isidentifier() or name in {'bot', 'update'}:
-            raise ValueError('invalid or reserved dependency name')
-        self._dependencies[name] = value
+    async def _invoke(self, callback: Callable[..., Any], *args: Any) -> None:
+        params = list(inspect.signature(callback).parameters.values())[len(args):]
+        values: Dict[str, Any] = {}
+        for param in params:
+            if param.kind not in (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY):
+                continue
+            if isinstance(param.default, _Dependency):
+                value = param.default.factory()
+                values[param.name] = await value if inspect.isawaitable(value) else value
+            elif param.name == 'bot':
+                values[param.name] = self
+        result = callback(*args, **values)
+        if inspect.isawaitable(result):
+            await result
 
     def _register(self, decorator: Callable[..., Any]) -> Callable[..., Any]:
         def register(callback: Callable[..., Any]) -> Callable[..., Any]:
-            params = list(inspect.signature(callback).parameters.values())[1:]
-            names = [param.name for param in params if param.kind in (
-                inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)]
-
             @wraps(callback)
             async def dispatch(update: PyUpdate) -> None:
-                values = {name: self._dependencies[name] for name in names if name in self._dependencies}
-                result = callback(update, **values)
-                if inspect.isawaitable(result):
-                    await result
+                await self._invoke(callback, update)
 
             decorator(dispatch)
             return callback
@@ -109,11 +112,9 @@ class Bot(Methods):
                     return
                 context = FSMContext(storage, chat_id=chat_id, user_id=user_id)
                 if await context.get_state() == state:
-                    result = callback(update, context)
-                    if inspect.isawaitable(result):
-                        await result
+                    await self._invoke(callback, update, context)
 
-            self.on_update(event_filter)(dispatch)
+            self._bot.on_update(event_filter)(dispatch)
             return callback
         return register
 

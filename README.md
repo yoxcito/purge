@@ -57,7 +57,15 @@ Use either polling or webhooks for a bot. The webhook validates the secret heade
 
 ## Dependencies and jobs
 
-Register named dependencies with `bot.provide('service', service)`. Handler parameters named `bot` and registered dependency names are injected; the first parameter remains the update.
+Declare dependencies directly in a handler with `Depends(factory)`. The zero-argument factory runs for each invocation and may be synchronous or asynchronous. The `bot` parameter is injected automatically.
+
+```python
+from purge import Depends
+
+@bot.on_update()
+async def handler(update, bot, *, service=Depends(make_service)):
+    await service.process(update)
+```
 
 ```python
 from purge import JobScheduler
