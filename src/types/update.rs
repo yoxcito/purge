@@ -33,6 +33,10 @@ pub struct Update {
     #[serde(default)]
     pub callback_query: Option<serde_json::Value>,
     #[serde(default)]
+    pub widget_query: Option<serde_json::Value>,
+    #[serde(default)]
+    pub shared_widget_query: Option<serde_json::Value>,
+    #[serde(default)]
     pub shipping_query: Option<serde_json::Value>,
     #[serde(default)]
     pub pre_checkout_query: Option<serde_json::Value>,
@@ -56,4 +60,6 @@ pub struct Update {
     pub managed_bot: Option<serde_json::Value>,
     #[serde(default)]
     pub subscription: Option<serde_json::Value>,
+    #[serde(default)]
+    pub stopped_message_generation: Option<serde_json::Value>,
 }

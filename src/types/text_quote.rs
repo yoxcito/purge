@@ -6,6 +6,8 @@ pub struct TextQuote {
     pub text: String,
     #[serde(default)]
     pub entities: Option<Vec<serde_json::Value>>,
+    #[serde(default)]
+    pub rich_texts: Option<Vec<serde_json::Value>>,
     pub position: i64,
     #[serde(default)]
     pub is_manual: Option<bool>,

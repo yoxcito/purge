@@ -5,9 +5,12 @@ use serde::{Deserialize, Serialize};
 pub struct InputRichBlockMap {
     pub r#type: String,
     pub location: serde_json::Value,
-    pub zoom: i64,
-    pub width: i64,
-    pub height: i64,
+    #[serde(default)]
+    pub zoom: Option<i64>,
+    #[serde(default)]
+    pub width: Option<i64>,
+    #[serde(default)]
+    pub height: Option<i64>,
     #[serde(default)]
     pub caption: Option<serde_json::Value>,
 }

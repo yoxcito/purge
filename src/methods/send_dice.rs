@@ -5,7 +5,7 @@ use serde::Serialize;
 pub struct SendDice {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_connection_id: Option<String>,
-    pub chat_id: i64,
+    pub chat_id: serde_json::Value,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message_thread_id: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]

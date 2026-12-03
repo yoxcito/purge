@@ -8,6 +8,10 @@ pub struct SendRichMessageDraft {
     pub message_thread_id: Option<i64>,
     pub draft_id: i64,
     pub rich_message: serde_json::Value,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub can_stop: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub keep_on_stop: Option<bool>,
 }
 
 impl SendRichMessageDraft {

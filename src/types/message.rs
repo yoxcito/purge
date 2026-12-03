@@ -101,6 +101,8 @@ pub struct Message {
     #[serde(default)]
     pub voice: Option<serde_json::Value>,
     #[serde(default)]
+    pub widget: Option<serde_json::Value>,
+    #[serde(default)]
     pub caption: Option<String>,
     #[serde(default)]
     pub caption_entities: Option<Vec<serde_json::Value>>,
@@ -185,6 +187,8 @@ pub struct Message {
     #[serde(default)]
     pub community_chat_added: Option<serde_json::Value>,
     #[serde(default)]
+    pub community_chat_joined: Option<serde_json::Value>,
+    #[serde(default)]
     pub community_chat_removed: Option<serde_json::Value>,
     #[serde(default)]
     pub direct_message_price_changed: Option<serde_json::Value>,
@@ -213,6 +217,8 @@ pub struct Message {
     #[serde(default)]
     pub paid_message_price_changed: Option<serde_json::Value>,
     #[serde(default)]
+    pub paid_messages_waived: Option<serde_json::Value>,
+    #[serde(default)]
     pub poll_option_added: Option<serde_json::Value>,
     #[serde(default)]
     pub poll_option_deleted: Option<serde_json::Value>,
@@ -226,6 +232,8 @@ pub struct Message {
     pub suggested_post_paid: Option<serde_json::Value>,
     #[serde(default)]
     pub suggested_post_refunded: Option<serde_json::Value>,
+    #[serde(default)]
+    pub ton_wallet_transfer: Option<serde_json::Value>,
     #[serde(default)]
     pub video_chat_scheduled: Option<serde_json::Value>,
     #[serde(default)]

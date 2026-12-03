@@ -6,7 +6,7 @@ pub struct SendGift {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_id: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_id: Option<i64>,
+    pub chat_id: Option<serde_json::Value>,
     pub gift_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pay_for_upgrade: Option<bool>,

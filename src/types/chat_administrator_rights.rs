@@ -26,4 +26,5 @@ pub struct ChatAdministratorRights {
     pub can_manage_direct_messages: Option<bool>,
     #[serde(default)]
     pub can_manage_tags: Option<bool>,
+    pub can_send_welcome_messages: bool,
 }

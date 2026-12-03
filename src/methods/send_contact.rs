@@ -5,15 +5,14 @@ use serde::Serialize;
 pub struct SendContact {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_connection_id: Option<String>,
-    pub chat_id: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chat_id: Option<serde_json::Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message_thread_id: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub direct_messages_topic_id: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub receiver_user_id: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub callback_query_id: Option<String>,
+    pub ephemeral_message_parameters: Option<serde_json::Value>,
     pub phone_number: String,
     pub first_name: String,
     #[serde(skip_serializing_if = "Option::is_none")]

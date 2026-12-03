@@ -130,6 +130,8 @@ def load_schema(schema_path: Path | None = None) -> dict[str, Any]:
 
 
 def rust_type(api_types: list[str], required: bool, *, generated_object_as_value: bool = True) -> str:
+    if len(api_types) > 1:
+        return "serde_json::Value" if required else "Option<serde_json::Value>"
     raw = api_types[0] if api_types else "serde_json::Value"
     if raw == "Integer":
         ty = "i64"

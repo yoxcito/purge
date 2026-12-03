@@ -7,6 +7,8 @@ pub enum InputMessageContentKind {
     InputVenueMessageContent,
     InputContactMessageContent,
     InputInvoiceMessageContent,
+    InputWidgetMessageContent,
+    InputSharedWidgetMessageContent,
 }
 
 impl InputMessageContentKind {
@@ -18,6 +20,8 @@ impl InputMessageContentKind {
             Self::InputVenueMessageContent => "InputVenueMessageContent",
             Self::InputContactMessageContent => "InputContactMessageContent",
             Self::InputInvoiceMessageContent => "InputInvoiceMessageContent",
+            Self::InputWidgetMessageContent => "InputWidgetMessageContent",
+            Self::InputSharedWidgetMessageContent => "InputSharedWidgetMessageContent",
         }
     }
 }

@@ -6,6 +6,10 @@ pub struct VerifyUser {
     pub user_id: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_description: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub custom_description_parse_mode: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub custom_description_entities: Option<Vec<serde_json::Value>>,
 }
 
 impl VerifyUser {

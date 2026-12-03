@@ -4,7 +4,7 @@ use serde::Serialize;
 #[derive(Debug, Clone, Serialize)]
 pub struct EditMessageChecklist {
     pub business_connection_id: String,
-    pub chat_id: i64,
+    pub chat_id: serde_json::Value,
     pub message_id: i64,
     pub checklist: serde_json::Value,
     #[serde(skip_serializing_if = "Option::is_none")]

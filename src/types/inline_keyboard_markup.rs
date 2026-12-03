@@ -4,4 +4,6 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InlineKeyboardMarkup {
     pub inline_keyboard: Vec<Vec<serde_json::Value>>,
+    #[serde(default)]
+    pub force_reply: Option<bool>,
 }

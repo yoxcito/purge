@@ -5,7 +5,7 @@ use serde::Serialize;
 pub struct StopPoll {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_connection_id: Option<String>,
-    pub chat_id: i64,
+    pub chat_id: serde_json::Value,
     pub message_id: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reply_markup: Option<serde_json::Value>,

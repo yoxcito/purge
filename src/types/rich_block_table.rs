@@ -10,5 +10,7 @@ pub struct RichBlockTable {
     #[serde(default)]
     pub is_striped: Option<bool>,
     #[serde(default)]
+    pub is_compact: Option<bool>,
+    #[serde(default)]
     pub caption: Option<serde_json::Value>,
 }

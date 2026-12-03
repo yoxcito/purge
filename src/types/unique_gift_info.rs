@@ -6,6 +6,12 @@ pub struct UniqueGiftInfo {
     pub gift: serde_json::Value,
     pub origin: String,
     #[serde(default)]
+    pub text: Option<String>,
+    #[serde(default)]
+    pub entities: Option<Vec<serde_json::Value>>,
+    #[serde(default)]
+    pub is_private: Option<bool>,
+    #[serde(default)]
     pub last_resale_currency: Option<String>,
     #[serde(default)]
     pub last_resale_amount: Option<i64>,

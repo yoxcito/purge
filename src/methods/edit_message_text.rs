@@ -6,7 +6,7 @@ pub struct EditMessageText {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub business_connection_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chat_id: Option<i64>,
+    pub chat_id: Option<serde_json::Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message_id: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]

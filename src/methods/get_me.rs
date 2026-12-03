@@ -7,5 +7,5 @@ pub struct GetMe {
 
 impl GetMe {
     pub const METHOD: &'static str = "getMe";
-    pub const RETURNS: &'static [&'static str] = &["User"];
+    pub const RETURNS: &'static [&'static str] = &["BotFullInfo"];
 }

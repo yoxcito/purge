@@ -16,24 +16,4 @@ pub struct User {
     pub is_premium: Option<bool>,
     #[serde(default)]
     pub added_to_attachment_menu: Option<bool>,
-    #[serde(default)]
-    pub can_join_groups: Option<bool>,
-    #[serde(default)]
-    pub can_read_all_group_messages: Option<bool>,
-    #[serde(default)]
-    pub supports_guest_queries: Option<bool>,
-    #[serde(default)]
-    pub supports_inline_queries: Option<bool>,
-    #[serde(default)]
-    pub can_connect_to_business: Option<bool>,
-    #[serde(default)]
-    pub has_main_web_app: Option<bool>,
-    #[serde(default)]
-    pub has_topics_enabled: Option<bool>,
-    #[serde(default)]
-    pub allows_users_to_create_topics: Option<bool>,
-    #[serde(default)]
-    pub can_manage_bots: Option<bool>,
-    #[serde(default)]
-    pub supports_join_request_queries: Option<bool>,
 }

@@ -28,4 +28,6 @@ pub struct InlineKeyboardButton {
     pub callback_game: Option<serde_json::Value>,
     #[serde(default)]
     pub pay: Option<bool>,
+    #[serde(default)]
+    pub disabled: Option<serde_json::Value>,
 }

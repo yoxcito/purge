@@ -9,4 +9,6 @@ pub struct WriteAccessAllowed {
     pub web_app_name: Option<String>,
     #[serde(default)]
     pub from_attachment_menu: Option<bool>,
+    #[serde(default)]
+    pub inviter: Option<serde_json::Value>,
 }

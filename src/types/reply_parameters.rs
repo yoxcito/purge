@@ -6,7 +6,7 @@ pub struct ReplyParameters {
     #[serde(default)]
     pub message_id: Option<i64>,
     #[serde(default)]
-    pub chat_id: Option<i64>,
+    pub chat_id: Option<serde_json::Value>,
     #[serde(default)]
     pub ephemeral_message_id: Option<i64>,
     #[serde(default)]
@@ -17,6 +17,8 @@ pub struct ReplyParameters {
     pub quote_parse_mode: Option<String>,
     #[serde(default)]
     pub quote_entities: Option<Vec<serde_json::Value>>,
+    #[serde(default)]
+    pub quote_rich_texts: Option<Vec<serde_json::Value>>,
     #[serde(default)]
     pub quote_position: Option<i64>,
     #[serde(default)]

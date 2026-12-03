@@ -14,4 +14,6 @@ pub struct ReplyKeyboardMarkup {
     pub input_field_placeholder: Option<String>,
     #[serde(default)]
     pub selective: Option<bool>,
+    #[serde(default)]
+    pub force_reply: Option<bool>,
 }

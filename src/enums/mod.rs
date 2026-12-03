@@ -7,6 +7,8 @@ pub mod background_type_kind;
 pub mod bot_command_scope_kind;
 pub mod chat_boost_source_kind;
 pub mod chat_member_kind;
+pub mod chat_share_theme_kind;
+pub mod emoji_type_kind;
 pub mod inline_query_result_kind;
 pub mod input_media_kind;
 pub mod input_message_content_kind;
@@ -28,6 +30,7 @@ pub mod rich_block_kind;
 pub mod rich_text_kind;
 pub mod story_area_type_kind;
 pub mod transaction_partner_kind;
+pub mod widget_query_type_kind;
 
 pub use parse_mode::*;
 pub use background_fill_kind::*;
@@ -35,6 +38,8 @@ pub use background_type_kind::*;
 pub use bot_command_scope_kind::*;
 pub use chat_boost_source_kind::*;
 pub use chat_member_kind::*;
+pub use chat_share_theme_kind::*;
+pub use emoji_type_kind::*;
 pub use inline_query_result_kind::*;
 pub use input_media_kind::*;
 pub use input_message_content_kind::*;
@@ -56,6 +61,7 @@ pub use rich_block_kind::*;
 pub use rich_text_kind::*;
 pub use story_area_type_kind::*;
 pub use transaction_partner_kind::*;
+pub use widget_query_type_kind::*;
 
 pub fn register(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     parse_mode::register(py, m)?;

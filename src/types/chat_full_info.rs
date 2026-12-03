@@ -104,4 +104,8 @@ pub struct ChatFullInfo {
     pub guard_bot: Option<serde_json::Value>,
     #[serde(default)]
     pub community: Option<serde_json::Value>,
+    #[serde(default)]
+    pub ton_wallet_card: Option<serde_json::Value>,
+    #[serde(default)]
+    pub share_theme: Option<serde_json::Value>,
 }

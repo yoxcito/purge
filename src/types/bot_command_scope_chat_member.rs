@@ -4,6 +4,6 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BotCommandScopeChatMember {
     pub r#type: String,
-    pub chat_id: i64,
+    pub chat_id: serde_json::Value,
     pub user_id: i64,
 }

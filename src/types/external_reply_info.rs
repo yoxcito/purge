@@ -33,6 +33,8 @@ pub struct ExternalReplyInfo {
     #[serde(default)]
     pub voice: Option<serde_json::Value>,
     #[serde(default)]
+    pub widget: Option<serde_json::Value>,
+    #[serde(default)]
     pub has_media_spoiler: Option<bool>,
     #[serde(default)]
     pub checklist: Option<serde_json::Value>,
