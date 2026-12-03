@@ -1,4 +1,6 @@
 """Async Telegram Bot API client."""
+import inspect
+from functools import wraps
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
 
 from ._native import (
@@ -14,7 +16,8 @@ from .webhook import Webhook
 
 class Bot(Methods):
     def __init__(self, token: str, *, api_url: str = 'https://api.telegram.org',
-                 request_timeout: float = 30.0) -> None:
+                 request_timeout: float = 30.0, storage: Optional[Storage] = None) -> None:
+        self.storage = storage
         self._bot = _Bot(token, api_url=api_url, request_timeout=request_timeout)
 
     def request(self, request: Request) -> Awaitable[Any]:
@@ -44,6 +47,35 @@ class Bot(Methods):
 
     def on_update(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
         return self._bot.on_update(event_filter)
+
+    def state_handler(self, state: Optional[str], *, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
+        if self.storage is None:
+            raise ValueError('state_handler requires a storage backend')
+        storage = self.storage
+
+        def register(callback: Callable[..., Any]) -> Callable[..., Any]:
+            @wraps(callback)
+            async def dispatch(update: PyUpdate) -> None:
+                message = update.message or update.edited_message
+                query = update.callback_query
+                if message is not None and message.from_user is not None:
+                    chat_id, user_id = message.chat.id, message.from_user.id
+                elif query and isinstance(query.get('message'), dict):
+                    chat_id = query['message'].get('chat', {}).get('id')
+                    user_id = query.get('from', {}).get('id')
+                else:
+                    return
+                if not isinstance(chat_id, int) or not isinstance(user_id, int):
+                    return
+                context = FSMContext(storage, chat_id=chat_id, user_id=user_id)
+                if await context.get_state() == state:
+                    result = callback(update, context)
+                    if inspect.isawaitable(result):
+                        await result
+
+            self.on_update(event_filter)(dispatch)
+            return callback
+        return register
 
     def run_polling(self, *, timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[None]:
         return self._bot.run_polling(timeout=timeout, allowed_updates=allowed_updates)

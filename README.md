@@ -69,6 +69,8 @@ await state.update_data(attempts=1)
 await state.clear()
 ```
 
+To inject state into a handler, construct `Bot(token, storage=storage)` and register a handler with `@bot.state_handler("waiting_for_name", event_filter=filter.new_message())`. The callback receives `(update, state)`. Pass `None` as the state to handle users with no current state. State handlers require updates with a chat and user; state checks and handler execution are not serialized across concurrent webhook requests.
+
 ## Development
 
 Use `maturin develop` in a virtual environment to build the extension. `cargo test --lib` runs Rust tests; `python -m unittest discover -s tests` runs Python tests against the installed package.
