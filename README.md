@@ -21,7 +21,7 @@ async def main():
 asyncio.run(main())
 ```
 
-The `filter` factory supports `command`, `prefix`, `text_contains`, `new_message`, and `any`; combine filters with `&`, `|`, and `~`. Handlers may be synchronous or asynchronous. `bot.stop()` requests that polling stop after the current request finishes.
+The `filter` factory supports `command`, `prefix`, `text_contains`, `new_message`, `edited_message`, `callback_query`, and `any`; combine filters with `&`, `|`, and `~`. Use `@bot.on_update(filter.callback_query())` to handle callbacks, or `@bot.on_update()` for all updates. Handlers may be synchronous or asynchronous. `bot.stop()` requests that polling stop after the current request finishes.
 
 Generated Bot API methods are available on `Bot` using snake_case names. They return JSON values, with Telegram objects represented as dictionaries. Their signatures and the `TypedDict` models in `purge.types` are generated from the schema. The existing `send_message`, `get_me`, and `get_updates` methods return native wrapper objects instead.
 

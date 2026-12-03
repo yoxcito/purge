@@ -195,6 +195,14 @@ impl Bot {
         }
     }
 
+    #[pyo3(signature = (event_filter=None))]
+    fn on_update(&self, event_filter: Option<&PyFilter>) -> HandlerDecorator {
+        HandlerDecorator {
+            handlers: self.handlers.clone(),
+            filter: event_filter.cloned().unwrap_or_else(PyFilter::any),
+        }
+    }
+
     fn stop(&self) {
         self.stop.store(true, Ordering::Relaxed);
     }

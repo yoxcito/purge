@@ -37,6 +37,9 @@ class Bot(Methods):
     def new_message(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
         return self._bot.new_message(event_filter)
 
+    def on_update(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
+        return self._bot.on_update(event_filter)
+
     def run_polling(self, *, timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[None]:
         return self._bot.run_polling(timeout=timeout, allowed_updates=allowed_updates)
 

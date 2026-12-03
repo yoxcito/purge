@@ -256,6 +256,13 @@ impl PyUpdate {
         self.0.edited_message.clone().map(PyMessage)
     }
     #[getter]
+    fn callback_query(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        match &self.0.callback_query {
+            Some(value) => crate::util::serialization::json_to_py(py, value),
+            None => Ok(py.None()),
+        }
+    }
+    #[getter]
     fn channel_post(&self) -> Option<PyMessage> {
         self.0.channel_post.clone().map(PyMessage)
     }

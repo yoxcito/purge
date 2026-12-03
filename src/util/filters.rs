@@ -6,6 +6,8 @@ use std::sync::Arc;
 enum FilterKind {
     Any,
     NewMessage,
+    CallbackQuery,
+    EditedMessage,
     Command(String),
     Prefix(Arc<[String]>),
     TextContains(String),
@@ -30,6 +32,8 @@ impl FilterExpr {
         match &self.kind {
             FilterKind::Any => true,
             FilterKind::NewMessage => update.message.is_some(),
+            FilterKind::CallbackQuery => update.callback_query.is_some(),
+            FilterKind::EditedMessage => update.edited_message.is_some(),
             FilterKind::Command(command) => message_text(update)
                 .and_then(|text| text.split_whitespace().next())
                 .is_some_and(|head| {
@@ -64,6 +68,12 @@ impl PyFilter {
         Self {
             expr: Arc::new(expr),
         }
+    }
+
+    pub fn any() -> Self {
+        Self::new(FilterExpr {
+            kind: FilterKind::Any,
+        })
     }
 
     pub fn matches(&self, update: &Update) -> bool {
@@ -110,6 +120,18 @@ impl FilterFactory {
 
     fn new_message(&self) -> PyFilter {
         PyFilter::new(FilterExpr::new_message())
+    }
+
+    fn callback_query(&self) -> PyFilter {
+        PyFilter::new(FilterExpr {
+            kind: FilterKind::CallbackQuery,
+        })
+    }
+
+    fn edited_message(&self) -> PyFilter {
+        PyFilter::new(FilterExpr {
+            kind: FilterKind::EditedMessage,
+        })
     }
 
     fn command(&self, command: &str) -> PyFilter {
@@ -180,6 +202,23 @@ mod tests {
         assert!((command.__and__(&prefix)).matches(&update("!start now")));
         assert!((command.__and__(&prefix)).matches(&update(".start")));
         assert!(!(command.__and__(&prefix)).matches(&update("/start")));
+    }
+
+    #[test]
+    fn filters_update_kinds() {
+        let mut event = update("hello");
+        let callback = PyFilter::new(FilterExpr {
+            kind: FilterKind::CallbackQuery,
+        });
+        let edited = PyFilter::new(FilterExpr {
+            kind: FilterKind::EditedMessage,
+        });
+        assert!(!callback.matches(&event));
+        assert!(!edited.matches(&event));
+        event.callback_query = Some(serde_json::json!({"id": "1"}));
+        event.edited_message = event.message.take();
+        assert!(callback.matches(&event));
+        assert!(edited.matches(&event));
     }
 
     #[test]
