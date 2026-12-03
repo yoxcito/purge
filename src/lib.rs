@@ -4,6 +4,7 @@ mod client;
 mod enums;
 mod errors;
 mod methods;
+mod storage;
 mod types;
 mod util;
 
@@ -17,6 +18,7 @@ pub mod _native {
     fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
         let py = m.py();
         client::register(py, m)?;
+        storage::register(m)?;
         enums::register(py, m)?;
         errors::register(py, m)?;
         util::requests::register(py, m)?;
