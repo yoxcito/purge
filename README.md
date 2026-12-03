@@ -53,7 +53,22 @@ bot = Bot(os.environ['BOT_TOKEN'])
 app = Webhook(bot, secret_token=os.environ['WEBHOOK_SECRET'])
 ```
 
-Use either polling or webhooks for a bot. The webhook validates the secret header, limits request size, and dispatches updates through the same handlers as polling. Handler failures propagate to the ASGI server so Telegram can retry.
+Use either polling or webhooks for a bot. The webhook validates the secret header, limits request size, and dispatches updates through the same handlers as polling. Handler failures propagate to the ASGI server so Telegram can retry. Pass an async `handler` to `Webhook` to handle validated updates yourself. ASGI lifespan shutdown waits for active requests; configure TLS, listening address, worker count, and shutdown timeout in your ASGI server.
+
+## Dependencies and jobs
+
+Register named dependencies with `bot.provide('service', service)`. Handler parameters named `bot` and registered dependency names are injected; the first parameter remains the update.
+
+```python
+from purge import JobScheduler
+
+scheduler = JobScheduler()
+job = scheduler.schedule(send_reminder, delay=10, interval=60)
+job.cancel()
+await scheduler.shutdown()
+```
+
+Jobs run in the current event loop and are kept in memory. Call `shutdown()` during application shutdown; it waits for active callbacks. Persistent jobs must be managed externally.
 
 ## State
 

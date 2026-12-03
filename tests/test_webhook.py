@@ -86,3 +86,39 @@ class WebhookStateConcurrencyTests(unittest.TestCase):
             await asyncio.gather(first, second, other)
             self.assertEqual(seen, [1, 2])
         asyncio.run(run())
+
+
+class WebhookLifecycleTests(unittest.TestCase):
+    def test_custom_handler_and_shutdown_waits_for_requests(self):
+        async def run():
+            entered, release = asyncio.Event(), asyncio.Event()
+            seen = []
+            async def handler(update):
+                entered.set()
+                await release.wait()
+                seen.append(update['update_id'])
+            app = Webhook(Bot('token'), secret_token='secret', handler=handler)
+            responses = []
+            async def receive_http():
+                return {'type': 'http.request', 'body': b'{"update_id": 9}'}
+            async def send_http(message):
+                responses.append(message)
+            scope = {'type': 'http', 'method': 'POST', 'headers': [
+                (b'x-telegram-bot-api-secret-token', b'secret')]}
+            request = asyncio.create_task(app(scope, receive_http, send_http))
+            await asyncio.wait_for(entered.wait(), 1)
+            lifecycle = asyncio.Queue()
+            await lifecycle.put({'type': 'lifespan.shutdown'})
+            events = []
+            async def send_lifecycle(message):
+                events.append(message)
+            shutdown = asyncio.create_task(app({'type': 'lifespan'}, lifecycle.get, send_lifecycle))
+            await asyncio.sleep(0)
+            self.assertFalse(shutdown.done())
+            await app(scope, receive_http, send_http)
+            self.assertEqual(responses[0]['status'], 503)
+            release.set()
+            await asyncio.wait_for(asyncio.gather(request, shutdown), 1)
+            self.assertEqual(seen, [9])
+            self.assertEqual(events[-1]['type'], 'lifespan.shutdown.complete')
+        asyncio.run(run())
