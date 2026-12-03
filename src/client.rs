@@ -3,7 +3,7 @@ use crate::util::filters::{FilterExpr, PyFilter};
 use crate::util::objects::{Message, PyMessage, PyUpdate, PyUser, Update, User};
 use crate::util::requests::{GetUpdates, Request, SendMessage};
 use crate::util::responses::ApiResponse;
-use pyo3::exceptions::PyRuntimeError;
+use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -20,6 +20,7 @@ pub struct ClientInner {
     http: reqwest::Client,
     token: String,
     api_url: String,
+    timeout: Duration,
 }
 
 impl Client {
@@ -34,24 +35,41 @@ impl Client {
                 http,
                 token,
                 api_url,
+                timeout,
             }),
         })
     }
 
     pub async fn call<T: Serialize + ?Sized>(&self, method: &str, payload: &T) -> Result<Value> {
-        self.inner.call(method, payload).await
+        self.inner.call(method, payload, None).await
+    }
+    pub async fn get_updates(&self, payload: &GetUpdates) -> Result<Value> {
+        let timeout = self
+            .inner
+            .timeout
+            .saturating_add(Duration::from_secs(payload.timeout.unwrap_or(0)));
+        self.inner.call("getUpdates", payload, Some(timeout)).await
     }
 }
 
 impl ClientInner {
-    async fn call<T: Serialize + ?Sized>(&self, method: &str, payload: &T) -> Result<Value> {
+    async fn call<T: Serialize + ?Sized>(
+        &self,
+        method: &str,
+        payload: &T,
+        timeout: Option<Duration>,
+    ) -> Result<Value> {
         let url = format!(
             "{}/bot{}/{}",
             self.api_url.trim_end_matches('/'),
             self.token,
             method
         );
-        let response = self.http.post(url).json(payload).send().await?;
+        let mut request = self.http.post(url).json(payload);
+        if let Some(timeout) = timeout {
+            request = request.timeout(timeout);
+        }
+        let response = request.send().await?;
         let bytes = response.bytes().await?;
         let api_response: ApiResponse<Value> = serde_json::from_slice(&bytes)?;
         api_response.into_result()
@@ -75,7 +93,12 @@ impl Bot {
     #[new]
     #[pyo3(signature = (token, *, api_url = "https://api.telegram.org".to_owned(), request_timeout = 30.0))]
     fn new(token: String, api_url: String, request_timeout: f64) -> PyResult<Self> {
-        let timeout = Duration::from_secs_f64(request_timeout.max(0.001));
+        let timeout = Duration::try_from_secs_f64(request_timeout)
+            .ok()
+            .filter(|timeout| !timeout.is_zero())
+            .ok_or_else(|| {
+                PyValueError::new_err("request_timeout must be finite and greater than zero")
+            })?;
         Ok(Self {
             client: Client::new(token, api_url, timeout)?,
             handlers: Arc::new(RwLock::new(Vec::new())),
@@ -139,7 +162,7 @@ impl Bot {
             allowed_updates,
         };
         future_to_py(py, async move {
-            let value = client.call("getUpdates", &payload).await?;
+            let value = client.get_updates(&payload).await?;
             let updates: Vec<Update> = serde_json::from_value(value).map_err(Error::Decode)?;
             Python::attach(|py| {
                 let list = pyo3::types::PyList::empty(py);
@@ -196,7 +219,7 @@ impl Bot {
                     timeout: Some(timeout),
                     allowed_updates: allowed_updates.clone(),
                 };
-                let value = client.call("getUpdates", &payload).await?;
+                let value = client.get_updates(&payload).await?;
                 let updates: Vec<Update> = serde_json::from_value(value).map_err(Error::Decode)?;
                 for update in updates {
                     offset = Some(update.update_id + 1);
@@ -245,17 +268,18 @@ async fn dispatch_update(handlers: &Arc<RwLock<Vec<Handler>>>, update: Update) -
         return Ok(());
     }
 
-    let results: Vec<(Py<PyAny>, bool)> = Python::attach(|py| -> PyResult<Vec<(Py<PyAny>, bool)>> {
-        let update_obj = Py::new(py, PyUpdate(update))?;
-        let mut results = Vec::new();
-        for callback in &matched {
-            let result = callback.call1(py, (update_obj.clone_ref(py),))?;
-            let is_awaitable = result.bind(py).hasattr("__await__")?;
-            results.push((result, is_awaitable));
-        }
-        Ok(results)
-    })
-    .map_err(|err| Error::Python(err.to_string()))?;
+    let results: Vec<(Py<PyAny>, bool)> =
+        Python::attach(|py| -> PyResult<Vec<(Py<PyAny>, bool)>> {
+            let update_obj = Py::new(py, PyUpdate(update))?;
+            let mut results = Vec::new();
+            for callback in &matched {
+                let result = callback.call1(py, (update_obj.clone_ref(py),))?;
+                let is_awaitable = result.bind(py).hasattr("__await__")?;
+                results.push((result, is_awaitable));
+            }
+            Ok(results)
+        })
+        .map_err(|err| Error::Python(err.to_string()))?;
 
     for (result, is_awaitable) in results {
         if is_awaitable {

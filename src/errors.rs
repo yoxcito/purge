@@ -22,7 +22,7 @@ pub enum Error {
 impl From<Error> for PyErr {
     fn from(value: Error) -> Self {
         match value {
-            Error::Network(err) => NetworkError::new_err(err.to_string()),
+            Error::Network(err) => NetworkError::new_err(err.without_url().to_string()),
             Error::Api { code, description } => {
                 ApiError::new_err(format!("telegram api error {code}: {description}"))
             }
