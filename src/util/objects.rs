@@ -1,7 +1,7 @@
 use pyo3::exceptions::PyAttributeError;
 use pyo3::prelude::*;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Map, Value};
 use std::sync::Arc;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -12,6 +12,8 @@ pub struct User {
     pub last_name: Option<String>,
     pub username: Option<String>,
     pub language_code: Option<String>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -23,6 +25,8 @@ pub struct Chat {
     pub username: Option<String>,
     pub first_name: Option<String>,
     pub last_name: Option<String>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -32,6 +36,8 @@ pub struct Message {
     pub chat: Chat,
     pub from: Option<User>,
     pub text: Option<String>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -41,6 +47,8 @@ pub struct Update {
     pub edited_message: Option<Message>,
     pub channel_post: Option<Message>,
     pub callback_query: Option<Value>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
 }
 
 #[pyclass(module = "purge", frozen, skip_from_py_object)]
@@ -94,6 +102,15 @@ pub struct PyUser(pub(crate) User);
 
 #[pymethods]
 impl PyUser {
+    fn __getattr__(&self, py: Python<'_>, name: &str) -> PyResult<Py<PyAny>> {
+        match self.0.extra.get(name) {
+            Some(value) => crate::util::serialization::json_to_py(py, value),
+            None => Err(PyAttributeError::new_err(format!(
+                "no such telegram field: {name}"
+            ))),
+        }
+    }
+
     #[getter]
     fn id(&self) -> i64 {
         self.0.id
@@ -130,6 +147,15 @@ pub struct PyChat(pub(crate) Chat);
 
 #[pymethods]
 impl PyChat {
+    fn __getattr__(&self, py: Python<'_>, name: &str) -> PyResult<Py<PyAny>> {
+        match self.0.extra.get(name) {
+            Some(value) => crate::util::serialization::json_to_py(py, value),
+            None => Err(PyAttributeError::new_err(format!(
+                "no such telegram field: {name}"
+            ))),
+        }
+    }
+
     #[getter]
     fn id(&self) -> i64 {
         self.0.id
@@ -163,6 +189,15 @@ pub struct PyMessage(pub(crate) Message);
 
 #[pymethods]
 impl PyMessage {
+    fn __getattr__(&self, py: Python<'_>, name: &str) -> PyResult<Py<PyAny>> {
+        match self.0.extra.get(name) {
+            Some(value) => crate::util::serialization::json_to_py(py, value),
+            None => Err(PyAttributeError::new_err(format!(
+                "no such telegram field: {name}"
+            ))),
+        }
+    }
+
     #[getter]
     fn message_id(&self) -> i64 {
         self.0.message_id
@@ -199,6 +234,15 @@ pub struct PyUpdate(pub(crate) Update);
 
 #[pymethods]
 impl PyUpdate {
+    fn __getattr__(&self, py: Python<'_>, name: &str) -> PyResult<Py<PyAny>> {
+        match self.0.extra.get(name) {
+            Some(value) => crate::util::serialization::json_to_py(py, value),
+            None => Err(PyAttributeError::new_err(format!(
+                "no such telegram field: {name}"
+            ))),
+        }
+    }
+
     #[getter]
     fn update_id(&self) -> i64 {
         self.0.update_id
@@ -239,4 +283,25 @@ pub fn register(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyMessage>()?;
     m.add_class::<PyUpdate>()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn preserves_unknown_fields_at_every_level() {
+        let input = serde_json::json!({
+            "update_id": 1, "new_update": {"value": 1},
+            "message": {"message_id": 2, "date": 3, "photo": [1],
+                "chat": {"id": 4, "type": "private", "extra_chat": true},
+                "from": {"id": 5, "is_bot": false, "first_name": "A", "extra_user": 7}}
+        });
+        let update: Update = serde_json::from_value(input).unwrap();
+        let output = serde_json::to_value(update).unwrap();
+        assert_eq!(output["new_update"]["value"], 1);
+        assert_eq!(output["message"]["photo"][0], 1);
+        assert_eq!(output["message"]["chat"]["extra_chat"], true);
+        assert_eq!(output["message"]["from"]["extra_user"], 7);
+    }
 }

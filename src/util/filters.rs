@@ -1,4 +1,4 @@
-use crate::util::objects::{message_text, Update};
+use crate::util::objects::{Update, message_text};
 use pyo3::prelude::*;
 use std::sync::Arc;
 
@@ -156,13 +156,16 @@ mod tests {
                     username: None,
                     first_name: Some("Ada".into()),
                     last_name: None,
+                    extra: Default::default(),
                 },
                 from: None,
                 text: Some(text.into()),
+                extra: Default::default(),
             }),
             edited_message: None,
             channel_post: None,
             callback_query: None,
+            extra: Default::default(),
         }
     }
 
