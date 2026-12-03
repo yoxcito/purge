@@ -1,0 +1,44 @@
+"""Async Telegram Bot API client."""
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
+
+from ._native import (
+    ApiError, DecodeError, NetworkError, ParseMode, Request, TelegramError,
+    Filter, filter, PyUser, PyChat, PyMessage, PyUpdate, TelegramObject,
+)
+from ._native import Bot as _Bot
+from ._methods import Methods
+from .fsm import FSMContext, MemoryStorage, Storage
+
+
+class Bot(Methods):
+    def __init__(self, token: str, *, api_url: str = 'https://api.telegram.org',
+                 request_timeout: float = 30.0) -> None:
+        self._bot = _Bot(token, api_url=api_url, request_timeout=request_timeout)
+
+    def request(self, request: Request) -> Awaitable[Any]:
+        return self._bot.request(request)
+
+    def send_message(self, chat_id: Union[int, str], text: str, *,
+                     parse_mode: Optional[Union[str, ParseMode]] = None,
+                     disable_notification: Optional[bool] = None,
+                     protect_content: Optional[bool] = None,
+                     reply_markup: Optional[Dict[str, Any]] = None) -> Awaitable[PyMessage]:
+        return self._bot.send_message(chat_id, text, parse_mode=parse_mode,
+                                      disable_notification=disable_notification,
+                                      protect_content=protect_content, reply_markup=reply_markup)
+
+    def get_me(self) -> Awaitable[PyUser]:
+        return self._bot.get_me()
+
+    def get_updates(self, *, offset: Optional[int] = None, limit: Optional[int] = None,
+                    timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[List[PyUpdate]]:
+        return self._bot.get_updates(offset=offset, limit=limit, timeout=timeout, allowed_updates=allowed_updates)
+
+    def new_message(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
+        return self._bot.new_message(event_filter)
+
+    def run_polling(self, *, timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[None]:
+        return self._bot.run_polling(timeout=timeout, allowed_updates=allowed_updates)
+
+    def stop(self) -> None:
+        self._bot.stop()

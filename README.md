@@ -2,34 +2,51 @@
 
 Purge all other Telegram wrappers.
 
-Async Telegram Bot API bindings implemented in Rust and exposed to Python with PyO3.
+An asynchronous Telegram Bot API client for Python, powered by Rust. Python 3.8 or newer is required.
 
 ```python
 import asyncio
+import os
 from purge import Bot, filter
 
-bot = Bot("123456:token")
+bot = Bot(os.environ['BOT_TOKEN'])
 
-
-@bot.new_message(filter.command("start") & filter.prefix(["!", "."]))
+@bot.new_message(filter.command('start'))
 async def start(update):
-    await bot.send_message(update.message.chat.id, "ready")
+    await bot.send_message(update.message.chat.id, 'Ready!')
 
+async def main():
+    await bot.run_polling()
 
-asyncio.run(bot.run_polling())
+asyncio.run(main())
 ```
 
-## Layout
+The `filter` factory supports `command`, `prefix`, `text_contains`, `new_message`, and `any`; combine filters with `&`, `|`, and `~`. Handlers may be synchronous or asynchronous. `bot.stop()` requests that polling stop after the current request finishes.
 
-Handwritten runtime lives as flat modules under `src/`:
+Generated Bot API methods are available on `Bot` using snake_case names. They return JSON values, with Telegram objects represented as dictionaries. Their signatures and the `TypedDict` models in `purge.types` are generated from the schema. The existing `send_message`, `get_me`, and `get_updates` methods return native wrapper objects instead.
 
-- `client.rs` — async HTTP client + `Bot` PyO3 class
-- `filters.rs` — decorator-style handler filters
-- `objects.rs` — high-level Python wrapper types
-- `requests.rs` / `responses.rs` / `errors.rs` / `serialization.rs`
+```python
+await bot.delete_message(chat_id=123, message_id=456)
+```
 
-Generated Telegram Bot API definitions (one file per item):
+For a method not yet present in the schema, `await bot.request(Request('methodName', {'field': 'value'}))` sends a JSON request. File uploads using multipart forms are not currently supported; file IDs and URLs can be used where Telegram accepts them.
 
-- `src/methods/<method>.rs` — e.g. `send_message.rs`
-- `src/types/<type>.rs` — e.g. `update.rs`
-- `src/enums/<enum>.rs`
+## State
+
+`FSMContext` scopes state to a chat and user. `MemoryStorage` stores it in the current process; implement the `Storage` protocol to use external persistence.
+
+```python
+from purge import FSMContext, MemoryStorage
+
+storage = MemoryStorage()
+state = FSMContext(storage, chat_id=123, user_id=456)
+await state.set_state('waiting_for_name')
+await state.update_data(attempts=1)
+await state.clear()
+```
+
+## Development
+
+Use `maturin develop` in a virtual environment to build the extension. `cargo test --lib` runs Rust tests; `python -m unittest discover -s tests` runs Python tests against the installed package.
+
+Regenerate Rust definitions, Python methods, and models with `python scripts/generate_bot_api.py path/to/api.min.json`. Pass `--check` to check for drift. The schema is an external input and is not included in this repository.

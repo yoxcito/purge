@@ -16,3 +16,7 @@ dynamic = ["version"]
 members = [
     "shit",
 ]
+
+[tool.maturin]
+python-source = "python"
+module-name = "purge._native"

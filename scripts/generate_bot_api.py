@@ -9,6 +9,7 @@ from pathlib import Path
 from common import DEFAULT_SCHEMA, load_schema
 from generate_enums import generate_enums
 from generate_methods import generate_methods
+from generate_python import generate
 from generate_types import generate_types
 
 
@@ -16,6 +17,7 @@ GENERATORS = {
     "methods": generate_methods,
     "types": generate_types,
     "enums": generate_enums,
+    "python": generate,
 }
 
 

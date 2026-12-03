@@ -10,7 +10,7 @@ mod util;
 use pyo3::prelude::*;
 
 #[pymodule]
-pub mod purge {
+pub mod _native {
     use super::*;
 
     #[pymodule_init]
