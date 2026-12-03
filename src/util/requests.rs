@@ -28,7 +28,7 @@ pub struct GetUpdates {
     pub allowed_updates: Option<Vec<String>>,
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct Request {
     pub method: String,

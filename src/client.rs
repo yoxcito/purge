@@ -63,7 +63,7 @@ struct Handler {
     callback: Py<PyAny>,
 }
 
-#[pyclass(module = "lieb")]
+#[pyclass(module = "purge")]
 pub struct Bot {
     client: Client,
     handlers: Arc<RwLock<Vec<Handler>>>,
@@ -208,7 +208,7 @@ impl Bot {
     }
 }
 
-#[pyclass(module = "lieb")]
+#[pyclass(module = "purge")]
 pub struct HandlerDecorator {
     handlers: Arc<RwLock<Vec<Handler>>>,
     filter: PyFilter,

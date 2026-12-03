@@ -1,5 +1,5 @@
 import asyncio, os
-from lieb import Bot, filter
+from purge import Bot, filter
 
 bot = Bot(os.getenv("TOKEN"), request_timeout=90)
 

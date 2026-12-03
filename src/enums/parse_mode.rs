@@ -1,6 +1,6 @@
 use pyo3::prelude::*;
 
-#[pyclass(module = "lieb", eq, eq_int, from_py_object)]
+#[pyclass(module = "purge", eq, eq_int, from_py_object)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ParseMode {
     Markdown,

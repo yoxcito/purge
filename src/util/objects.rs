@@ -43,7 +43,7 @@ pub struct Update {
     pub callback_query: Option<Value>,
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct TelegramObject {
     pub(crate) value: Arc<Value>,
@@ -88,7 +88,7 @@ impl TelegramObject {
     }
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct PyUser(pub(crate) User);
 
@@ -124,7 +124,7 @@ impl PyUser {
     }
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct PyChat(pub(crate) Chat);
 
@@ -157,7 +157,7 @@ impl PyChat {
     }
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct PyMessage(pub(crate) Message);
 
@@ -193,7 +193,7 @@ impl PyMessage {
     }
 }
 
-#[pyclass(module = "lieb", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", frozen, skip_from_py_object)]
 #[derive(Debug, Clone)]
 pub struct PyUpdate(pub(crate) Update);
 

@@ -1,10 +1,12 @@
-# lieb
+# purge
+
+Purge all other Telegram wrappers.
 
 Async Telegram Bot API bindings implemented in Rust and exposed to Python with PyO3.
 
 ```python
 import asyncio
-from lieb import Bot, filter
+from purge import Bot, filter
 
 bot = Bot("123456:token")
 

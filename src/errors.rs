@@ -2,10 +2,10 @@ use pyo3::create_exception;
 use pyo3::exceptions::PyException;
 use pyo3::prelude::*;
 
-create_exception!(lieb, TelegramError, PyException);
-create_exception!(lieb, NetworkError, TelegramError);
-create_exception!(lieb, ApiError, TelegramError);
-create_exception!(lieb, DecodeError, TelegramError);
+create_exception!(purge, TelegramError, PyException);
+create_exception!(purge, NetworkError, TelegramError);
+create_exception!(purge, ApiError, TelegramError);
+create_exception!(purge, DecodeError, TelegramError);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {

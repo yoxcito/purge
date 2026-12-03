@@ -53,7 +53,7 @@ impl FilterExpr {
     }
 }
 
-#[pyclass(module = "lieb", name = "Filter", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", name = "Filter", frozen, skip_from_py_object)]
 #[derive(Clone)]
 pub struct PyFilter {
     pub(crate) expr: Arc<FilterExpr>,
@@ -96,7 +96,7 @@ impl PyFilter {
     }
 }
 
-#[pyclass(module = "lieb", name = "filter", frozen, skip_from_py_object)]
+#[pyclass(module = "purge", name = "filter", frozen, skip_from_py_object)]
 #[derive(Clone, Copy)]
 pub struct FilterFactory;
 
