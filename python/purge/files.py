@@ -2,17 +2,7 @@
 from __future__ import annotations
 
 from typing import Any, Dict, List, Tuple
-from ._native import Request
-
-
-class InputFile:
-    def __init__(self, data: bytes, filename: str) -> None:
-        if not isinstance(data, bytes):
-            raise TypeError('data must be bytes')
-        if not filename:
-            raise ValueError('filename must not be empty')
-        self.data = data
-        self.filename = filename
+from ._native import InputFile, Request
 
 
 def make_request(method: str, payload: Dict[str, Any]) -> Request:

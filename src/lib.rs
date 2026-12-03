@@ -3,6 +3,7 @@
 mod client;
 mod enums;
 mod errors;
+mod input_file;
 mod methods;
 mod storage;
 mod types;
@@ -19,6 +20,7 @@ pub mod _native {
         let py = m.py();
         client::register(py, m)?;
         storage::register(m)?;
+        input_file::register(m)?;
         enums::register(py, m)?;
         errors::register(py, m)?;
         util::requests::register(py, m)?;
