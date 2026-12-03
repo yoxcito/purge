@@ -15,12 +15,14 @@ from . import types
 from .files import InputFile
 from .fsm import FSMContext, MemoryStorage, Storage
 from .webhook import Webhook
+from .jobs import Job, JobScheduler
 
 
 class Bot(Methods):
     def __init__(self, token: str, *, api_url: str = 'https://api.telegram.org',
                  request_timeout: float = 30.0, storage: Optional[Storage] = None) -> None:
         self.storage = storage
+        self._dependencies: Dict[str, Any] = {"bot": self}
         self._state_locks: WeakValueDictionary = WeakValueDictionary()
         self._bot = _Bot(token, api_url=api_url, request_timeout=request_timeout)
 
@@ -58,11 +60,33 @@ class Bot(Methods):
         async with lock:
             await self._bot.feed_update(update)
 
+    def provide(self, name: str, value: Any) -> None:
+        if not name.isidentifier() or name in {'bot', 'update'}:
+            raise ValueError('invalid or reserved dependency name')
+        self._dependencies[name] = value
+
+    def _register(self, decorator: Callable[..., Any]) -> Callable[..., Any]:
+        def register(callback: Callable[..., Any]) -> Callable[..., Any]:
+            params = list(inspect.signature(callback).parameters.values())[1:]
+            names = [param.name for param in params if param.kind in (
+                inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)]
+
+            @wraps(callback)
+            async def dispatch(update: PyUpdate) -> None:
+                values = {name: self._dependencies[name] for name in names if name in self._dependencies}
+                result = callback(update, **values)
+                if inspect.isawaitable(result):
+                    await result
+
+            decorator(dispatch)
+            return callback
+        return register
+
     def new_message(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
-        return self._bot.new_message(event_filter)
+        return self._register(self._bot.new_message(event_filter))
 
     def on_update(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
-        return self._bot.on_update(event_filter)
+        return self._register(self._bot.on_update(event_filter))
 
     def state_handler(self, state: Optional[str], *, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
         if self.storage is None:
