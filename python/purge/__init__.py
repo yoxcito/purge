@@ -8,6 +8,7 @@ from ._native import (
 from ._native import Bot as _Bot
 from ._methods import Methods
 from .fsm import FSMContext, MemoryStorage, Storage
+from .webhook import Webhook
 
 
 class Bot(Methods):
@@ -33,6 +34,9 @@ class Bot(Methods):
     def get_updates(self, *, offset: Optional[int] = None, limit: Optional[int] = None,
                     timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[List[PyUpdate]]:
         return self._bot.get_updates(offset=offset, limit=limit, timeout=timeout, allowed_updates=allowed_updates)
+
+    def feed_update(self, update: Dict[str, Any]) -> Awaitable[None]:
+        return self._bot.feed_update(update)
 
     def new_message(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
         return self._bot.new_message(event_filter)

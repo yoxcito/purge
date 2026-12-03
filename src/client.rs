@@ -184,6 +184,17 @@ impl Bot {
         })
     }
 
+    fn feed_update(&self, py: Python<'_>, data: Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
+        let value = crate::util::serialization::py_to_json(&data)?;
+        let update: Update = serde_json::from_value(value)
+            .map_err(|err| PyValueError::new_err(format!("invalid update: {err}")))?;
+        let handlers = self.handlers.clone();
+        future_to_py(py, async move {
+            dispatch_update(&handlers, update).await?;
+            Python::attach(|py| Ok(py.None()))
+        })
+    }
+
     #[pyo3(signature = (event_filter=None))]
     fn new_message(&self, event_filter: Option<&PyFilter>) -> HandlerDecorator {
         let filter = event_filter

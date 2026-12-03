@@ -31,6 +31,20 @@ await bot.delete_message(chat_id=123, message_id=456)
 
 For a method not yet present in the schema, `await bot.request(Request('methodName', {'field': 'value'}))` sends a JSON request. File uploads using multipart forms are not currently supported; file IDs and URLs can be used where Telegram accepts them.
 
+## Webhooks
+
+Outgoing HTTPS requests use Rustls. To receive webhooks, run the ASGI application below with an ASGI server behind HTTPS (or configure TLS on the server). Purge does not terminate TLS itself. Configure the same secret with Telegram using `await bot.set_webhook(url=..., secret_token=...)`.
+
+```python
+import os
+from purge import Bot, Webhook
+
+bot = Bot(os.environ['BOT_TOKEN'])
+app = Webhook(bot, secret_token=os.environ['WEBHOOK_SECRET'])
+```
+
+Use either polling or webhooks for a bot. The webhook validates the secret header, limits request size, and dispatches updates through the same handlers as polling. Handler failures propagate to the ASGI server so Telegram can retry.
+
 ## State
 
 `FSMContext` scopes state to a chat and user. `MemoryStorage` stores it in the current process; implement the `Storage` protocol to use external persistence.
