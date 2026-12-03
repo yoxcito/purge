@@ -42,7 +42,8 @@ class Webhook:
             await self._handle(scope, receive, send)
         finally:
             self._active.discard(done)
-            done.set_result(None)
+            if not done.done():
+                done.set_result(None)
 
     async def _lifespan(self, receive: Callable[..., Awaitable[Any]], send: Callable[..., Awaitable[Any]]) -> None:
         while True:

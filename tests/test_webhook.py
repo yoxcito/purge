@@ -28,9 +28,25 @@ class WebhookTests(unittest.TestCase):
             self.assertEqual(seen, ['ok'])
             self.assertEqual(await call(b'wrong', event), 403)
             self.assertEqual(await call(b'secret', b'{'), 400)
+            self.assertEqual(await call(b'secret', b'{}'), 400)
+            self.assertEqual(await call(b'secret', b'{"update_id":1,"message":{}}'), 400)
             self.assertEqual(await call(b'secret', b'x' * 129), 413)
             self.assertEqual(await call(b'secret', event, 'GET'), 405)
             self.assertEqual(seen, ['ok'])
+        asyncio.run(run())
+
+    def test_handler_failure_propagates_for_retry(self):
+        async def run():
+            async def handler(update):
+                raise RuntimeError('processing failed')
+            app = Webhook(Bot('token'), secret_token='secret', handler=handler)
+            async def receive():
+                return {'type': 'http.request', 'body': b'{"update_id":1}'}
+            async def send(message):
+                self.fail('failed updates must not be acknowledged')
+            with self.assertRaisesRegex(RuntimeError, 'processing failed'):
+                await app({'type': 'http', 'method': 'POST', 'headers': [
+                    (b'x-telegram-bot-api-secret-token', b'secret')]}, receive, send)
         asyncio.run(run())
 
     def test_requires_valid_secret(self):
