@@ -1,7 +1,7 @@
 import asyncio, os
 from purge import Bot, filter
 
-bot = Bot(os.getenv("TOKEN"), request_timeout=90)
+bot = Bot(os.environ["BOT_TOKEN"], request_timeout=90)
 
 
 @bot.new_message(filter.new_message())
