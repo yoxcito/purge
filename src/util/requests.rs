@@ -33,15 +33,21 @@ pub struct GetUpdates {
 pub struct Request {
     pub method: String,
     pub payload: Value,
+    pub files: Vec<(String, String, Vec<u8>)>,
 }
 
 #[pymethods]
 impl Request {
     #[new]
-    #[pyo3(signature = (method, payload=None))]
-    fn new(method: String, payload: Option<Bound<'_, PyAny>>) -> PyResult<Self> {
+    #[pyo3(signature = (method, payload=None, files=None))]
+    fn new(
+        method: String,
+        payload: Option<Bound<'_, PyAny>>,
+        files: Option<Vec<(String, String, Vec<u8>)>>,
+    ) -> PyResult<Self> {
         Ok(Self {
             method,
+            files: files.unwrap_or_default(),
             payload: match payload {
                 Some(value) => crate::util::serialization::py_to_json(&value)?,
                 None => Value::Object(Map::new()),

@@ -7,6 +7,7 @@ from ._native import (
 )
 from ._native import Bot as _Bot
 from ._methods import Methods
+from .files import InputFile
 from .fsm import FSMContext, MemoryStorage, Storage
 from .webhook import Webhook
 

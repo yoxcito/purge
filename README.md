@@ -29,7 +29,17 @@ Generated Bot API methods are available on `Bot` using snake_case names. They re
 await bot.delete_message(chat_id=123, message_id=456)
 ```
 
-For a method not yet present in the schema, `await bot.request(Request('methodName', {'field': 'value'}))` sends a JSON request. File uploads using multipart forms are not currently supported; file IDs and URLs can be used where Telegram accepts them.
+For a method not yet present in the schema, `await bot.request(Request('methodName', {'field': 'value'}))` sends a JSON request. Pass `InputFile(data, filename)` to upload bytes using multipart forms; file IDs and URLs are also supported.
+
+```python
+from pathlib import Path
+from purge import InputFile
+
+photo = InputFile(Path('photo.jpg').read_bytes(), 'photo.jpg')
+await bot.send_photo(photo=photo, chat_id=123)
+```
+
+Uploads are buffered in memory. `InputFile` can also be used inside media dictionaries.
 
 ## Webhooks
 

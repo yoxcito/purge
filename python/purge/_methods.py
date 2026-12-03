@@ -2,6 +2,7 @@
 from __future__ import annotations
 from typing import Any, Awaitable, List, Optional, TYPE_CHECKING, Union
 from ._native import Request
+from .files import InputFile, make_request
 if TYPE_CHECKING:
     from . import types
 
@@ -9,767 +10,767 @@ class Methods:
     def request(self, request: Request) -> Awaitable[Any]:
         raise NotImplementedError
 
-    async def set_webhook(self, url: str, *, certificate: Optional[str] = None, ip_address: Optional[str] = None, max_connections: Optional[int] = None, allowed_updates: Optional[List[str]] = None, drop_pending_updates: Optional[bool] = None, secret_token: Optional[str] = None) -> bool:
+    async def set_webhook(self, url: str, *, certificate: Optional[Union[str, InputFile]] = None, ip_address: Optional[str] = None, max_connections: Optional[int] = None, allowed_updates: Optional[List[str]] = None, drop_pending_updates: Optional[bool] = None, secret_token: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setWebhook', _payload))
+        return await self.request(make_request('setWebhook', _payload))
 
     async def delete_webhook(self, *, drop_pending_updates: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteWebhook', _payload))
+        return await self.request(make_request('deleteWebhook', _payload))
 
     async def get_webhook_info(self) -> types.WebhookInfo:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getWebhookInfo', _payload))
+        return await self.request(make_request('getWebhookInfo', _payload))
 
     async def log_out(self) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('logOut', _payload))
+        return await self.request(make_request('logOut', _payload))
 
     async def close(self) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('close', _payload))
+        return await self.request(make_request('close', _payload))
 
     async def forward_message(self, chat_id: Union[int, str], from_chat_id: Union[int, str], message_id: int, *, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, video_start_timestamp: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('forwardMessage', _payload))
+        return await self.request(make_request('forwardMessage', _payload))
 
     async def forward_messages(self, chat_id: Union[int, str], from_chat_id: Union[int, str], message_ids: List[int], *, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None) -> List[types.MessageId]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('forwardMessages', _payload))
+        return await self.request(make_request('forwardMessages', _payload))
 
     async def copy_message(self, chat_id: Union[int, str], from_chat_id: Union[int, str], message_id: int, *, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, video_start_timestamp: Optional[int] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.MessageId:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('copyMessage', _payload))
+        return await self.request(make_request('copyMessage', _payload))
 
     async def copy_messages(self, chat_id: Union[int, str], from_chat_id: Union[int, str], message_ids: List[int], *, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, remove_caption: Optional[bool] = None) -> List[types.MessageId]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('copyMessages', _payload))
+        return await self.request(make_request('copyMessages', _payload))
 
-    async def send_photo(self, photo: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_photo(self, photo: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendPhoto', _payload))
+        return await self.request(make_request('sendPhoto', _payload))
 
-    async def send_live_photo(self, live_photo: str, photo: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_live_photo(self, live_photo: Union[Union[str, InputFile], str], photo: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendLivePhoto', _payload))
+        return await self.request(make_request('sendLivePhoto', _payload))
 
-    async def send_audio(self, audio: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, duration: Optional[int] = None, performer: Optional[str] = None, title: Optional[str] = None, thumbnail: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_audio(self, audio: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, duration: Optional[int] = None, performer: Optional[str] = None, title: Optional[str] = None, thumbnail: Optional[Union[Union[str, InputFile], str]] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendAudio', _payload))
+        return await self.request(make_request('sendAudio', _payload))
 
-    async def send_document(self, document: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, thumbnail: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, disable_content_type_detection: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_document(self, document: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, thumbnail: Optional[Union[Union[str, InputFile], str]] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, disable_content_type_detection: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendDocument', _payload))
+        return await self.request(make_request('sendDocument', _payload))
 
-    async def send_video(self, video: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, width: Optional[int] = None, height: Optional[int] = None, thumbnail: Optional[str] = None, cover: Optional[str] = None, start_timestamp: Optional[int] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, supports_streaming: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_video(self, video: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, width: Optional[int] = None, height: Optional[int] = None, thumbnail: Optional[Union[Union[str, InputFile], str]] = None, cover: Optional[Union[Union[str, InputFile], str]] = None, start_timestamp: Optional[int] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, supports_streaming: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendVideo', _payload))
+        return await self.request(make_request('sendVideo', _payload))
 
-    async def send_animation(self, animation: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, width: Optional[int] = None, height: Optional[int] = None, thumbnail: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_animation(self, animation: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, width: Optional[int] = None, height: Optional[int] = None, thumbnail: Optional[Union[Union[str, InputFile], str]] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, has_spoiler: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendAnimation', _payload))
+        return await self.request(make_request('sendAnimation', _payload))
 
-    async def send_voice(self, voice: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, duration: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_voice(self, voice: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, duration: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendVoice', _payload))
+        return await self.request(make_request('sendVoice', _payload))
 
-    async def send_video_note(self, video_note: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, length: Optional[int] = None, thumbnail: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_video_note(self, video_note: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, duration: Optional[int] = None, length: Optional[int] = None, thumbnail: Optional[Union[Union[str, InputFile], str]] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendVideoNote', _payload))
+        return await self.request(make_request('sendVideoNote', _payload))
 
     async def send_widget(self, chat_id: Union[int, str], html: str, *, message_thread_id: Optional[int] = None, width: Optional[int] = None, height: Optional[int] = None, public_data: Optional[str] = None, chat_data: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, allow_queries: Optional[bool] = None, is_shared: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendWidget', _payload))
+        return await self.request(make_request('sendWidget', _payload))
 
     async def send_shared_widget(self, chat_id: Union[int, str], widget_id: str, *, message_thread_id: Optional[int] = None, chat_data: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendSharedWidget', _payload))
+        return await self.request(make_request('sendSharedWidget', _payload))
 
     async def send_paid_media(self, chat_id: Union[int, str], star_count: int, media: List[types.InputPaidMedia], *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, payload: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendPaidMedia', _payload))
+        return await self.request(make_request('sendPaidMedia', _payload))
 
     async def send_media_group(self, chat_id: Union[int, str], media: Union[List[types.InputMediaAudio], List[types.InputMediaDocument], List[types.InputMediaLivePhoto], List[types.InputMediaPhoto], List[types.InputMediaVideo]], *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None) -> List[types.Message]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendMediaGroup', _payload))
+        return await self.request(make_request('sendMediaGroup', _payload))
 
     async def send_location(self, latitude: float, longitude: float, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, horizontal_accuracy: Optional[float] = None, live_period: Optional[int] = None, heading: Optional[int] = None, proximity_alert_radius: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendLocation', _payload))
+        return await self.request(make_request('sendLocation', _payload))
 
     async def send_venue(self, latitude: float, longitude: float, title: str, address: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, foursquare_id: Optional[str] = None, foursquare_type: Optional[str] = None, google_place_id: Optional[str] = None, google_place_type: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendVenue', _payload))
+        return await self.request(make_request('sendVenue', _payload))
 
     async def send_contact(self, phone_number: str, first_name: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, last_name: Optional[str] = None, vcard: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendContact', _payload))
+        return await self.request(make_request('sendContact', _payload))
 
     async def send_poll(self, chat_id: Union[int, str], question: str, options: List[types.InputPollOption], *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None, question_parse_mode: Optional[str] = None, question_entities: Optional[List[types.MessageEntity]] = None, is_anonymous: Optional[bool] = None, type: Optional[str] = None, allows_multiple_answers: Optional[bool] = None, allows_revoting: Optional[bool] = None, shuffle_options: Optional[bool] = None, allow_adding_options: Optional[bool] = None, hide_results_until_closes: Optional[bool] = None, members_only: Optional[bool] = None, country_codes: Optional[List[str]] = None, correct_option_ids: Optional[List[int]] = None, explanation: Optional[str] = None, explanation_parse_mode: Optional[str] = None, explanation_entities: Optional[List[types.MessageEntity]] = None, explanation_media: Optional[types.InputPollMedia] = None, open_period: Optional[int] = None, close_date: Optional[int] = None, is_closed: Optional[bool] = None, description: Optional[str] = None, description_parse_mode: Optional[str] = None, description_entities: Optional[List[types.MessageEntity]] = None, media: Optional[types.InputPollMedia] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendPoll', _payload))
+        return await self.request(make_request('sendPoll', _payload))
 
     async def send_checklist(self, business_connection_id: str, chat_id: Union[int, str], checklist: types.InputChecklist, *, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendChecklist', _payload))
+        return await self.request(make_request('sendChecklist', _payload))
 
     async def send_dice(self, chat_id: Union[int, str], *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, emoji: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendDice', _payload))
+        return await self.request(make_request('sendDice', _payload))
 
     async def send_message_draft(self, chat_id: int, draft_id: int, *, message_thread_id: Optional[int] = None, text: Optional[str] = None, parse_mode: Optional[str] = None, entities: Optional[List[types.MessageEntity]] = None, can_stop: Optional[bool] = None, keep_on_stop: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendMessageDraft', _payload))
+        return await self.request(make_request('sendMessageDraft', _payload))
 
     async def send_chat_action(self, chat_id: Union[int, str], action: str, *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendChatAction', _payload))
+        return await self.request(make_request('sendChatAction', _payload))
 
     async def set_message_reaction(self, chat_id: Union[int, str], message_id: int, *, reaction: Optional[List[types.ReactionType]] = None, is_big: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMessageReaction', _payload))
+        return await self.request(make_request('setMessageReaction', _payload))
 
     async def get_user_profile_photos(self, user_id: int, *, offset: Optional[int] = None, limit: Optional[int] = None) -> types.UserProfilePhotos:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUserProfilePhotos', _payload))
+        return await self.request(make_request('getUserProfilePhotos', _payload))
 
     async def get_user_profile_audios(self, user_id: int, *, offset: Optional[int] = None, limit: Optional[int] = None) -> types.UserProfileAudios:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUserProfileAudios', _payload))
+        return await self.request(make_request('getUserProfileAudios', _payload))
 
     async def set_user_emoji_status(self, user_id: int, *, emoji_status_custom_emoji_id: Optional[str] = None, emoji_status_expiration_date: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setUserEmojiStatus', _payload))
+        return await self.request(make_request('setUserEmojiStatus', _payload))
 
     async def get_file(self, file_id: str) -> types.File:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getFile', _payload))
+        return await self.request(make_request('getFile', _payload))
 
     async def ban_chat_member(self, chat_id: Union[int, str], user_id: int, *, until_date: Optional[int] = None, revoke_messages: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('banChatMember', _payload))
+        return await self.request(make_request('banChatMember', _payload))
 
     async def unban_chat_member(self, chat_id: Union[int, str], user_id: int, *, only_if_banned: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unbanChatMember', _payload))
+        return await self.request(make_request('unbanChatMember', _payload))
 
     async def restrict_chat_member(self, chat_id: Union[int, str], user_id: int, permissions: types.ChatPermissions, *, use_independent_chat_permissions: Optional[bool] = None, until_date: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('restrictChatMember', _payload))
+        return await self.request(make_request('restrictChatMember', _payload))
 
     async def promote_chat_member(self, chat_id: Union[int, str], user_id: int, *, is_anonymous: Optional[bool] = None, can_manage_chat: Optional[bool] = None, can_delete_messages: Optional[bool] = None, can_manage_video_chats: Optional[bool] = None, can_restrict_members: Optional[bool] = None, can_promote_members: Optional[bool] = None, can_change_info: Optional[bool] = None, can_invite_users: Optional[bool] = None, can_post_stories: Optional[bool] = None, can_edit_stories: Optional[bool] = None, can_delete_stories: Optional[bool] = None, can_post_messages: Optional[bool] = None, can_edit_messages: Optional[bool] = None, can_pin_messages: Optional[bool] = None, can_manage_topics: Optional[bool] = None, can_manage_direct_messages: Optional[bool] = None, can_manage_tags: Optional[bool] = None, can_send_welcome_messages: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('promoteChatMember', _payload))
+        return await self.request(make_request('promoteChatMember', _payload))
 
     async def set_chat_administrator_custom_title(self, chat_id: Union[int, str], user_id: int, custom_title: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatAdministratorCustomTitle', _payload))
+        return await self.request(make_request('setChatAdministratorCustomTitle', _payload))
 
     async def set_chat_member_tag(self, chat_id: Union[int, str], user_id: int, *, tag: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatMemberTag', _payload))
+        return await self.request(make_request('setChatMemberTag', _payload))
 
     async def ban_chat_sender_chat(self, chat_id: Union[int, str], sender_chat_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('banChatSenderChat', _payload))
+        return await self.request(make_request('banChatSenderChat', _payload))
 
     async def unban_chat_sender_chat(self, chat_id: Union[int, str], sender_chat_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unbanChatSenderChat', _payload))
+        return await self.request(make_request('unbanChatSenderChat', _payload))
 
     async def set_chat_permissions(self, chat_id: Union[int, str], permissions: types.ChatPermissions, *, use_independent_chat_permissions: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatPermissions', _payload))
+        return await self.request(make_request('setChatPermissions', _payload))
 
     async def export_chat_invite_link(self, chat_id: Union[int, str]) -> str:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('exportChatInviteLink', _payload))
+        return await self.request(make_request('exportChatInviteLink', _payload))
 
     async def create_chat_invite_link(self, chat_id: Union[int, str], *, name: Optional[str] = None, expire_date: Optional[int] = None, member_limit: Optional[int] = None, creates_join_request: Optional[bool] = None) -> types.ChatInviteLink:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('createChatInviteLink', _payload))
+        return await self.request(make_request('createChatInviteLink', _payload))
 
     async def edit_chat_invite_link(self, chat_id: Union[int, str], invite_link: str, *, name: Optional[str] = None, expire_date: Optional[int] = None, member_limit: Optional[int] = None, creates_join_request: Optional[bool] = None) -> types.ChatInviteLink:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editChatInviteLink', _payload))
+        return await self.request(make_request('editChatInviteLink', _payload))
 
     async def create_chat_subscription_invite_link(self, chat_id: Union[int, str], subscription_period: int, subscription_price: int, *, name: Optional[str] = None) -> types.ChatInviteLink:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('createChatSubscriptionInviteLink', _payload))
+        return await self.request(make_request('createChatSubscriptionInviteLink', _payload))
 
     async def edit_chat_subscription_invite_link(self, chat_id: Union[int, str], invite_link: str, *, name: Optional[str] = None) -> types.ChatInviteLink:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editChatSubscriptionInviteLink', _payload))
+        return await self.request(make_request('editChatSubscriptionInviteLink', _payload))
 
     async def revoke_chat_invite_link(self, chat_id: Union[int, str], invite_link: str) -> types.ChatInviteLink:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('revokeChatInviteLink', _payload))
+        return await self.request(make_request('revokeChatInviteLink', _payload))
 
     async def approve_chat_join_request(self, chat_id: Union[int, str], user_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('approveChatJoinRequest', _payload))
+        return await self.request(make_request('approveChatJoinRequest', _payload))
 
     async def decline_chat_join_request(self, chat_id: Union[int, str], user_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('declineChatJoinRequest', _payload))
+        return await self.request(make_request('declineChatJoinRequest', _payload))
 
     async def answer_chat_join_request_query(self, chat_join_request_query_id: str, result: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerChatJoinRequestQuery', _payload))
+        return await self.request(make_request('answerChatJoinRequestQuery', _payload))
 
     async def send_chat_join_request_web_app(self, chat_join_request_query_id: str, web_app_url: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendChatJoinRequestWebApp', _payload))
+        return await self.request(make_request('sendChatJoinRequestWebApp', _payload))
 
-    async def set_chat_photo(self, chat_id: Union[int, str], photo: str) -> bool:
+    async def set_chat_photo(self, chat_id: Union[int, str], photo: Union[str, InputFile]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatPhoto', _payload))
+        return await self.request(make_request('setChatPhoto', _payload))
 
     async def delete_chat_photo(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteChatPhoto', _payload))
+        return await self.request(make_request('deleteChatPhoto', _payload))
 
     async def set_chat_title(self, chat_id: Union[int, str], title: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatTitle', _payload))
+        return await self.request(make_request('setChatTitle', _payload))
 
     async def set_chat_description(self, chat_id: Union[int, str], *, description: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatDescription', _payload))
+        return await self.request(make_request('setChatDescription', _payload))
 
     async def pin_chat_message(self, chat_id: Union[int, str], message_id: int, *, business_connection_id: Optional[str] = None, disable_notification: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('pinChatMessage', _payload))
+        return await self.request(make_request('pinChatMessage', _payload))
 
     async def unpin_chat_message(self, chat_id: Union[int, str], *, business_connection_id: Optional[str] = None, message_id: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unpinChatMessage', _payload))
+        return await self.request(make_request('unpinChatMessage', _payload))
 
     async def unpin_all_chat_messages(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unpinAllChatMessages', _payload))
+        return await self.request(make_request('unpinAllChatMessages', _payload))
 
     async def leave_chat(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('leaveChat', _payload))
+        return await self.request(make_request('leaveChat', _payload))
 
     async def get_chat(self, chat_id: Union[int, str]) -> types.ChatFullInfo:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChat', _payload))
+        return await self.request(make_request('getChat', _payload))
 
     async def get_chat_administrators(self, chat_id: Union[int, str], *, return_bots: Optional[bool] = None) -> List[types.ChatMember]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatAdministrators', _payload))
+        return await self.request(make_request('getChatAdministrators', _payload))
 
     async def get_chat_member_count(self, chat_id: Union[int, str]) -> int:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatMemberCount', _payload))
+        return await self.request(make_request('getChatMemberCount', _payload))
 
     async def get_chat_member(self, chat_id: Union[int, str], user_id: int) -> types.ChatMember:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatMember', _payload))
+        return await self.request(make_request('getChatMember', _payload))
 
     async def get_chat_share_theme_backdrops(self) -> types.ChatShareThemeBackdrops:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatShareThemeBackdrops', _payload))
+        return await self.request(make_request('getChatShareThemeBackdrops', _payload))
 
     async def get_user_personal_chat_messages(self, user_id: int, limit: int) -> List[types.Message]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUserPersonalChatMessages', _payload))
+        return await self.request(make_request('getUserPersonalChatMessages', _payload))
 
     async def set_chat_sticker_set(self, chat_id: Union[int, str], sticker_set_name: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatStickerSet', _payload))
+        return await self.request(make_request('setChatStickerSet', _payload))
 
     async def delete_chat_sticker_set(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteChatStickerSet', _payload))
+        return await self.request(make_request('deleteChatStickerSet', _payload))
 
     async def get_forum_topic_icon_stickers(self) -> List[types.Sticker]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getForumTopicIconStickers', _payload))
+        return await self.request(make_request('getForumTopicIconStickers', _payload))
 
     async def create_forum_topic(self, chat_id: Union[int, str], name: str, *, icon_color: Optional[int] = None, icon_custom_emoji_id: Optional[str] = None) -> types.ForumTopic:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('createForumTopic', _payload))
+        return await self.request(make_request('createForumTopic', _payload))
 
     async def edit_forum_topic(self, chat_id: Union[int, str], message_thread_id: int, *, name: Optional[str] = None, icon_custom_emoji_id: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editForumTopic', _payload))
+        return await self.request(make_request('editForumTopic', _payload))
 
     async def close_forum_topic(self, chat_id: Union[int, str], message_thread_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('closeForumTopic', _payload))
+        return await self.request(make_request('closeForumTopic', _payload))
 
     async def reopen_forum_topic(self, chat_id: Union[int, str], message_thread_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('reopenForumTopic', _payload))
+        return await self.request(make_request('reopenForumTopic', _payload))
 
     async def delete_forum_topic(self, chat_id: Union[int, str], message_thread_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteForumTopic', _payload))
+        return await self.request(make_request('deleteForumTopic', _payload))
 
     async def unpin_all_forum_topic_messages(self, chat_id: Union[int, str], message_thread_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unpinAllForumTopicMessages', _payload))
+        return await self.request(make_request('unpinAllForumTopicMessages', _payload))
 
     async def edit_general_forum_topic(self, chat_id: Union[int, str], name: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editGeneralForumTopic', _payload))
+        return await self.request(make_request('editGeneralForumTopic', _payload))
 
     async def close_general_forum_topic(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('closeGeneralForumTopic', _payload))
+        return await self.request(make_request('closeGeneralForumTopic', _payload))
 
     async def reopen_general_forum_topic(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('reopenGeneralForumTopic', _payload))
+        return await self.request(make_request('reopenGeneralForumTopic', _payload))
 
     async def hide_general_forum_topic(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('hideGeneralForumTopic', _payload))
+        return await self.request(make_request('hideGeneralForumTopic', _payload))
 
     async def unhide_general_forum_topic(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unhideGeneralForumTopic', _payload))
+        return await self.request(make_request('unhideGeneralForumTopic', _payload))
 
     async def unpin_all_general_forum_topic_messages(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('unpinAllGeneralForumTopicMessages', _payload))
+        return await self.request(make_request('unpinAllGeneralForumTopicMessages', _payload))
 
     async def answer_callback_query(self, callback_query_id: str, *, text: Optional[str] = None, show_alert: Optional[bool] = None, url: Optional[str] = None, cache_time: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerCallbackQuery', _payload))
+        return await self.request(make_request('answerCallbackQuery', _payload))
 
     async def answer_widget_query(self, widget_query_id: str, *, data: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerWidgetQuery', _payload))
+        return await self.request(make_request('answerWidgetQuery', _payload))
 
     async def answer_guest_query(self, guest_query_id: str, result: types.InlineQueryResult) -> types.SentGuestMessage:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerGuestQuery', _payload))
+        return await self.request(make_request('answerGuestQuery', _payload))
 
     async def get_user_chat_boosts(self, chat_id: Union[int, str], user_id: int) -> types.UserChatBoosts:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUserChatBoosts', _payload))
+        return await self.request(make_request('getUserChatBoosts', _payload))
 
     async def get_business_connection(self, business_connection_id: str) -> types.BusinessConnection:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getBusinessConnection', _payload))
+        return await self.request(make_request('getBusinessConnection', _payload))
 
     async def get_managed_bot_token(self, user_id: int) -> str:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getManagedBotToken', _payload))
+        return await self.request(make_request('getManagedBotToken', _payload))
 
     async def replace_managed_bot_token(self, user_id: int) -> str:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('replaceManagedBotToken', _payload))
+        return await self.request(make_request('replaceManagedBotToken', _payload))
 
     async def get_managed_bot_access_settings(self, user_id: int) -> types.BotAccessSettings:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getManagedBotAccessSettings', _payload))
+        return await self.request(make_request('getManagedBotAccessSettings', _payload))
 
     async def set_managed_bot_access_settings(self, user_id: int, is_access_restricted: bool, *, added_user_ids: Optional[List[int]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setManagedBotAccessSettings', _payload))
+        return await self.request(make_request('setManagedBotAccessSettings', _payload))
 
     async def set_my_settings(self, *, supports_inline_queries: Optional[bool] = None, inline_query_placeholder: Optional[str] = None, needs_inline_query_location: Optional[bool] = None, inline_feedback_share_denominator: Optional[int] = None, can_join_groups: Optional[bool] = None, can_read_all_group_messages: Optional[bool] = None, can_connect_to_business: Optional[bool] = None, can_manage_bots: Optional[bool] = None, supports_guest_queries: Optional[bool] = None, supports_join_request_queries: Optional[bool] = None, has_topics_enabled: Optional[bool] = None, allows_users_to_create_topics: Optional[bool] = None, has_topic_sidebar: Optional[bool] = None, can_communicate_with_bots: Optional[bool] = None, callback_query_mode: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMySettings', _payload))
+        return await self.request(make_request('setMySettings', _payload))
 
     async def set_my_commands(self, commands: List[types.BotCommand], *, scope: Optional[types.BotCommandScope] = None, language_code: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyCommands', _payload))
+        return await self.request(make_request('setMyCommands', _payload))
 
     async def delete_my_commands(self, *, scope: Optional[types.BotCommandScope] = None, language_code: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteMyCommands', _payload))
+        return await self.request(make_request('deleteMyCommands', _payload))
 
     async def get_my_commands(self, *, scope: Optional[types.BotCommandScope] = None, language_code: Optional[str] = None) -> List[types.BotCommand]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyCommands', _payload))
+        return await self.request(make_request('getMyCommands', _payload))
 
     async def set_my_name(self, *, name: Optional[str] = None, language_code: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyName', _payload))
+        return await self.request(make_request('setMyName', _payload))
 
     async def get_my_name(self, *, language_code: Optional[str] = None) -> types.BotName:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyName', _payload))
+        return await self.request(make_request('getMyName', _payload))
 
     async def set_my_description(self, *, description: Optional[str] = None, language_code: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyDescription', _payload))
+        return await self.request(make_request('setMyDescription', _payload))
 
     async def get_my_description(self, *, language_code: Optional[str] = None) -> types.BotDescription:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyDescription', _payload))
+        return await self.request(make_request('getMyDescription', _payload))
 
     async def set_my_short_description(self, *, short_description: Optional[str] = None, language_code: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyShortDescription', _payload))
+        return await self.request(make_request('setMyShortDescription', _payload))
 
     async def get_my_short_description(self, *, language_code: Optional[str] = None) -> types.BotShortDescription:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyShortDescription', _payload))
+        return await self.request(make_request('getMyShortDescription', _payload))
 
     async def set_my_profile_photo(self, photo: types.InputProfilePhoto) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyProfilePhoto', _payload))
+        return await self.request(make_request('setMyProfilePhoto', _payload))
 
     async def remove_my_profile_photo(self) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('removeMyProfilePhoto', _payload))
+        return await self.request(make_request('removeMyProfilePhoto', _payload))
 
     async def set_chat_menu_button(self, *, chat_id: Optional[int] = None, menu_button: Optional[types.MenuButton] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setChatMenuButton', _payload))
+        return await self.request(make_request('setChatMenuButton', _payload))
 
     async def get_chat_menu_button(self, *, chat_id: Optional[int] = None) -> types.MenuButton:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatMenuButton', _payload))
+        return await self.request(make_request('getChatMenuButton', _payload))
 
     async def set_my_default_administrator_rights(self, *, rights: Optional[types.ChatAdministratorRights] = None, for_channels: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setMyDefaultAdministratorRights', _payload))
+        return await self.request(make_request('setMyDefaultAdministratorRights', _payload))
 
     async def get_my_default_administrator_rights(self, *, for_channels: Optional[bool] = None) -> types.ChatAdministratorRights:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyDefaultAdministratorRights', _payload))
+        return await self.request(make_request('getMyDefaultAdministratorRights', _payload))
 
     async def get_available_gifts(self) -> types.Gifts:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getAvailableGifts', _payload))
+        return await self.request(make_request('getAvailableGifts', _payload))
 
     async def send_gift(self, gift_id: str, *, user_id: Optional[int] = None, chat_id: Optional[Union[int, str]] = None, pay_for_upgrade: Optional[bool] = None, text: Optional[str] = None, text_parse_mode: Optional[str] = None, text_entities: Optional[List[types.MessageEntity]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendGift', _payload))
+        return await self.request(make_request('sendGift', _payload))
 
     async def gift_premium_subscription(self, user_id: int, month_count: int, star_count: int, *, text: Optional[str] = None, text_parse_mode: Optional[str] = None, text_entities: Optional[List[types.MessageEntity]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('giftPremiumSubscription', _payload))
+        return await self.request(make_request('giftPremiumSubscription', _payload))
 
     async def verify_user(self, user_id: int, *, custom_description: Optional[str] = None, custom_description_parse_mode: Optional[str] = None, custom_description_entities: Optional[List[types.MessageEntity]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('verifyUser', _payload))
+        return await self.request(make_request('verifyUser', _payload))
 
     async def verify_chat(self, chat_id: Union[int, str], *, custom_description: Optional[str] = None, custom_description_parse_mode: Optional[str] = None, custom_description_entities: Optional[List[types.MessageEntity]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('verifyChat', _payload))
+        return await self.request(make_request('verifyChat', _payload))
 
     async def remove_user_verification(self, user_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('removeUserVerification', _payload))
+        return await self.request(make_request('removeUserVerification', _payload))
 
     async def remove_chat_verification(self, chat_id: Union[int, str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('removeChatVerification', _payload))
+        return await self.request(make_request('removeChatVerification', _payload))
 
     async def read_business_message(self, business_connection_id: str, chat_id: int, message_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('readBusinessMessage', _payload))
+        return await self.request(make_request('readBusinessMessage', _payload))
 
     async def delete_business_messages(self, business_connection_id: str, message_ids: List[int]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteBusinessMessages', _payload))
+        return await self.request(make_request('deleteBusinessMessages', _payload))
 
     async def set_business_account_name(self, business_connection_id: str, first_name: str, *, last_name: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setBusinessAccountName', _payload))
+        return await self.request(make_request('setBusinessAccountName', _payload))
 
     async def set_business_account_username(self, business_connection_id: str, *, username: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setBusinessAccountUsername', _payload))
+        return await self.request(make_request('setBusinessAccountUsername', _payload))
 
     async def set_business_account_bio(self, business_connection_id: str, *, bio: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setBusinessAccountBio', _payload))
+        return await self.request(make_request('setBusinessAccountBio', _payload))
 
     async def set_business_account_profile_photo(self, business_connection_id: str, photo: types.InputProfilePhoto, *, is_public: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setBusinessAccountProfilePhoto', _payload))
+        return await self.request(make_request('setBusinessAccountProfilePhoto', _payload))
 
     async def remove_business_account_profile_photo(self, business_connection_id: str, *, is_public: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('removeBusinessAccountProfilePhoto', _payload))
+        return await self.request(make_request('removeBusinessAccountProfilePhoto', _payload))
 
     async def set_business_account_gift_settings(self, business_connection_id: str, show_gift_button: bool, accepted_gift_types: types.AcceptedGiftTypes) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setBusinessAccountGiftSettings', _payload))
+        return await self.request(make_request('setBusinessAccountGiftSettings', _payload))
 
     async def get_business_account_star_balance(self, business_connection_id: str) -> types.StarAmount:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getBusinessAccountStarBalance', _payload))
+        return await self.request(make_request('getBusinessAccountStarBalance', _payload))
 
     async def transfer_business_account_stars(self, business_connection_id: str, star_count: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('transferBusinessAccountStars', _payload))
+        return await self.request(make_request('transferBusinessAccountStars', _payload))
 
     async def get_business_account_gifts(self, business_connection_id: str, *, exclude_unsaved: Optional[bool] = None, exclude_saved: Optional[bool] = None, exclude_unlimited: Optional[bool] = None, exclude_limited_upgradable: Optional[bool] = None, exclude_limited_non_upgradable: Optional[bool] = None, exclude_unique: Optional[bool] = None, exclude_from_blockchain: Optional[bool] = None, sort_by_price: Optional[bool] = None, offset: Optional[str] = None, limit: Optional[int] = None) -> types.OwnedGifts:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getBusinessAccountGifts', _payload))
+        return await self.request(make_request('getBusinessAccountGifts', _payload))
 
     async def get_user_gifts(self, user_id: int, *, exclude_unlimited: Optional[bool] = None, exclude_limited_upgradable: Optional[bool] = None, exclude_limited_non_upgradable: Optional[bool] = None, exclude_from_blockchain: Optional[bool] = None, exclude_unique: Optional[bool] = None, sort_by_price: Optional[bool] = None, offset: Optional[str] = None, limit: Optional[int] = None) -> types.OwnedGifts:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUserGifts', _payload))
+        return await self.request(make_request('getUserGifts', _payload))
 
     async def get_chat_gifts(self, chat_id: Union[int, str], *, exclude_unsaved: Optional[bool] = None, exclude_saved: Optional[bool] = None, exclude_unlimited: Optional[bool] = None, exclude_limited_upgradable: Optional[bool] = None, exclude_limited_non_upgradable: Optional[bool] = None, exclude_from_blockchain: Optional[bool] = None, exclude_unique: Optional[bool] = None, sort_by_price: Optional[bool] = None, offset: Optional[str] = None, limit: Optional[int] = None) -> types.OwnedGifts:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getChatGifts', _payload))
+        return await self.request(make_request('getChatGifts', _payload))
 
     async def get_unique_gift(self, name: str) -> types.UniqueGift:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getUniqueGift', _payload))
+        return await self.request(make_request('getUniqueGift', _payload))
 
     async def convert_gift_to_stars(self, business_connection_id: str, owned_gift_id: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('convertGiftToStars', _payload))
+        return await self.request(make_request('convertGiftToStars', _payload))
 
     async def upgrade_gift(self, business_connection_id: str, owned_gift_id: str, *, keep_original_details: Optional[bool] = None, star_count: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('upgradeGift', _payload))
+        return await self.request(make_request('upgradeGift', _payload))
 
     async def transfer_gift(self, business_connection_id: str, owned_gift_id: str, new_owner_chat_id: int, *, star_count: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('transferGift', _payload))
+        return await self.request(make_request('transferGift', _payload))
 
     async def delete_business_account_gift(self, business_connection_id: str, owned_gift_id: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteBusinessAccountGift', _payload))
+        return await self.request(make_request('deleteBusinessAccountGift', _payload))
 
     async def post_story(self, business_connection_id: str, content: types.InputStoryContent, active_period: int, *, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, areas: Optional[List[types.StoryArea]] = None, post_to_chat_page: Optional[bool] = None, protect_content: Optional[bool] = None) -> types.Story:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('postStory', _payload))
+        return await self.request(make_request('postStory', _payload))
 
     async def repost_story(self, business_connection_id: str, from_chat_id: int, from_story_id: int, active_period: int, *, post_to_chat_page: Optional[bool] = None, protect_content: Optional[bool] = None) -> types.Story:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('repostStory', _payload))
+        return await self.request(make_request('repostStory', _payload))
 
     async def edit_story(self, business_connection_id: str, story_id: int, content: types.InputStoryContent, *, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, areas: Optional[List[types.StoryArea]] = None) -> types.Story:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editStory', _payload))
+        return await self.request(make_request('editStory', _payload))
 
     async def delete_story(self, business_connection_id: str, story_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteStory', _payload))
+        return await self.request(make_request('deleteStory', _payload))
 
     async def answer_web_app_query(self, web_app_query_id: str, result: types.InlineQueryResult) -> types.SentWebAppMessage:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerWebAppQuery', _payload))
+        return await self.request(make_request('answerWebAppQuery', _payload))
 
     async def save_prepared_inline_message(self, user_id: int, result: types.InlineQueryResult, *, allow_user_chats: Optional[bool] = None, allow_bot_chats: Optional[bool] = None, allow_group_chats: Optional[bool] = None, allow_channel_chats: Optional[bool] = None) -> types.PreparedInlineMessage:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('savePreparedInlineMessage', _payload))
+        return await self.request(make_request('savePreparedInlineMessage', _payload))
 
     async def save_prepared_keyboard_button(self, user_id: int, button: types.KeyboardButton) -> types.PreparedKeyboardButton:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('savePreparedKeyboardButton', _payload))
+        return await self.request(make_request('savePreparedKeyboardButton', _payload))
 
     async def edit_message_text(self, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, text: Optional[str] = None, parse_mode: Optional[str] = None, entities: Optional[List[types.MessageEntity]] = None, link_preview_options: Optional[types.LinkPreviewOptions] = None, rich_message: Optional[types.InputRichMessage] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageText', _payload))
+        return await self.request(make_request('editMessageText', _payload))
 
     async def edit_message_caption(self, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageCaption', _payload))
+        return await self.request(make_request('editMessageCaption', _payload))
 
     async def edit_message_media(self, media: types.InputMedia, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageMedia', _payload))
+        return await self.request(make_request('editMessageMedia', _payload))
 
     async def edit_message_live_location(self, latitude: float, longitude: float, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, live_period: Optional[int] = None, horizontal_accuracy: Optional[float] = None, heading: Optional[int] = None, proximity_alert_radius: Optional[int] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageLiveLocation', _payload))
+        return await self.request(make_request('editMessageLiveLocation', _payload))
 
     async def stop_message_live_location(self, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('stopMessageLiveLocation', _payload))
+        return await self.request(make_request('stopMessageLiveLocation', _payload))
 
     async def edit_message_checklist(self, business_connection_id: str, chat_id: Union[int, str], message_id: int, checklist: types.InputChecklist, *, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageChecklist', _payload))
+        return await self.request(make_request('editMessageChecklist', _payload))
 
     async def edit_message_widget_data(self, *, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, public_data: Optional[str] = None, chat_data: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageWidgetData', _payload))
+        return await self.request(make_request('editMessageWidgetData', _payload))
 
     async def edit_shared_widget_data(self, widget_id: str, public_data: str, *, cache_time: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editSharedWidgetData', _payload))
+        return await self.request(make_request('editSharedWidgetData', _payload))
 
     async def edit_message_reply_markup(self, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editMessageReplyMarkup', _payload))
+        return await self.request(make_request('editMessageReplyMarkup', _payload))
 
     async def stop_poll(self, chat_id: Union[int, str], message_id: int, *, business_connection_id: Optional[str] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> types.Poll:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('stopPoll', _payload))
+        return await self.request(make_request('stopPoll', _payload))
 
     async def edit_ephemeral_message_text(self, chat_id: Union[int, str], receiver_user_id: int, ephemeral_message_id: int, *, text: Optional[str] = None, parse_mode: Optional[str] = None, entities: Optional[List[types.MessageEntity]] = None, rich_message: Optional[types.InputRichMessage] = None, link_preview_options: Optional[types.LinkPreviewOptions] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editEphemeralMessageText', _payload))
+        return await self.request(make_request('editEphemeralMessageText', _payload))
 
     async def edit_ephemeral_message_media(self, chat_id: Union[int, str], receiver_user_id: int, ephemeral_message_id: int, media: types.InputMedia, *, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editEphemeralMessageMedia', _payload))
+        return await self.request(make_request('editEphemeralMessageMedia', _payload))
 
     async def edit_ephemeral_message_caption(self, chat_id: Union[int, str], receiver_user_id: int, ephemeral_message_id: int, *, caption: Optional[str] = None, parse_mode: Optional[str] = None, caption_entities: Optional[List[types.MessageEntity]] = None, show_caption_above_media: Optional[bool] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editEphemeralMessageCaption', _payload))
+        return await self.request(make_request('editEphemeralMessageCaption', _payload))
 
     async def edit_ephemeral_message_reply_markup(self, chat_id: Union[int, str], receiver_user_id: int, ephemeral_message_id: int, *, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editEphemeralMessageReplyMarkup', _payload))
+        return await self.request(make_request('editEphemeralMessageReplyMarkup', _payload))
 
     async def approve_suggested_post(self, chat_id: int, message_id: int, *, send_date: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('approveSuggestedPost', _payload))
+        return await self.request(make_request('approveSuggestedPost', _payload))
 
     async def decline_suggested_post(self, chat_id: int, message_id: int, *, comment: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('declineSuggestedPost', _payload))
+        return await self.request(make_request('declineSuggestedPost', _payload))
 
     async def delete_message(self, chat_id: Union[int, str], message_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteMessage', _payload))
+        return await self.request(make_request('deleteMessage', _payload))
 
     async def delete_messages(self, chat_id: Union[int, str], message_ids: List[int]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteMessages', _payload))
+        return await self.request(make_request('deleteMessages', _payload))
 
     async def delete_ephemeral_message(self, chat_id: Union[int, str], receiver_user_id: int, ephemeral_message_id: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteEphemeralMessage', _payload))
+        return await self.request(make_request('deleteEphemeralMessage', _payload))
 
     async def delete_message_reaction(self, chat_id: Union[int, str], message_id: int, *, user_id: Optional[int] = None, actor_chat_id: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteMessageReaction', _payload))
+        return await self.request(make_request('deleteMessageReaction', _payload))
 
     async def delete_all_message_reactions(self, chat_id: Union[int, str], *, user_id: Optional[int] = None, actor_chat_id: Optional[int] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteAllMessageReactions', _payload))
+        return await self.request(make_request('deleteAllMessageReactions', _payload))
 
-    async def send_sticker(self, sticker: str, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, emoji: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
+    async def send_sticker(self, sticker: Union[Union[str, InputFile], str], *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, emoji: Optional[str] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendSticker', _payload))
+        return await self.request(make_request('sendSticker', _payload))
 
     async def get_sticker_set(self, name: str) -> types.StickerSet:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getStickerSet', _payload))
+        return await self.request(make_request('getStickerSet', _payload))
 
     async def get_custom_emoji_stickers(self, custom_emoji_ids: List[str]) -> List[types.Sticker]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getCustomEmojiStickers', _payload))
+        return await self.request(make_request('getCustomEmojiStickers', _payload))
 
-    async def upload_sticker_file(self, user_id: int, sticker: str, sticker_format: str) -> types.File:
+    async def upload_sticker_file(self, user_id: int, sticker: Union[str, InputFile], sticker_format: str) -> types.File:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('uploadStickerFile', _payload))
+        return await self.request(make_request('uploadStickerFile', _payload))
 
     async def create_new_sticker_set(self, user_id: int, name: str, title: str, stickers: List[types.InputSticker], *, sticker_type: Optional[str] = None, needs_repainting: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('createNewStickerSet', _payload))
+        return await self.request(make_request('createNewStickerSet', _payload))
 
     async def add_sticker_to_set(self, user_id: int, name: str, sticker: types.InputSticker) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('addStickerToSet', _payload))
+        return await self.request(make_request('addStickerToSet', _payload))
 
     async def set_sticker_position_in_set(self, sticker: str, position: int) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerPositionInSet', _payload))
+        return await self.request(make_request('setStickerPositionInSet', _payload))
 
     async def delete_sticker_from_set(self, sticker: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteStickerFromSet', _payload))
+        return await self.request(make_request('deleteStickerFromSet', _payload))
 
     async def replace_sticker_in_set(self, user_id: int, name: str, old_sticker: str, sticker: types.InputSticker) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('replaceStickerInSet', _payload))
+        return await self.request(make_request('replaceStickerInSet', _payload))
 
     async def set_sticker_emoji_list(self, sticker: str, emoji_list: List[str]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerEmojiList', _payload))
+        return await self.request(make_request('setStickerEmojiList', _payload))
 
     async def set_sticker_keywords(self, sticker: str, *, keywords: Optional[List[str]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerKeywords', _payload))
+        return await self.request(make_request('setStickerKeywords', _payload))
 
     async def set_sticker_mask_position(self, sticker: str, *, mask_position: Optional[types.MaskPosition] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerMaskPosition', _payload))
+        return await self.request(make_request('setStickerMaskPosition', _payload))
 
     async def set_sticker_set_title(self, name: str, title: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerSetTitle', _payload))
+        return await self.request(make_request('setStickerSetTitle', _payload))
 
-    async def set_sticker_set_thumbnail(self, name: str, user_id: int, format: str, *, thumbnail: Optional[str] = None) -> bool:
+    async def set_sticker_set_thumbnail(self, name: str, user_id: int, format: str, *, thumbnail: Optional[Union[Union[str, InputFile], str]] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setStickerSetThumbnail', _payload))
+        return await self.request(make_request('setStickerSetThumbnail', _payload))
 
     async def set_custom_emoji_sticker_set_thumbnail(self, name: str, *, custom_emoji_id: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setCustomEmojiStickerSetThumbnail', _payload))
+        return await self.request(make_request('setCustomEmojiStickerSetThumbnail', _payload))
 
     async def delete_sticker_set(self, name: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('deleteStickerSet', _payload))
+        return await self.request(make_request('deleteStickerSet', _payload))
 
     async def send_rich_message(self, rich_message: types.InputRichMessage, *, business_connection_id: Optional[str] = None, chat_id: Optional[Union[int, str]] = None, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, ephemeral_message_parameters: Optional[types.EphemeralMessageParameters] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[Union[types.InlineKeyboardMarkup, types.ReplyKeyboardMarkup, types.ReplyKeyboardRemove, types.ForceReply]] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendRichMessage', _payload))
+        return await self.request(make_request('sendRichMessage', _payload))
 
     async def send_rich_message_draft(self, chat_id: int, draft_id: int, rich_message: types.InputRichMessage, *, message_thread_id: Optional[int] = None, can_stop: Optional[bool] = None, keep_on_stop: Optional[bool] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendRichMessageDraft', _payload))
+        return await self.request(make_request('sendRichMessageDraft', _payload))
 
     async def answer_inline_query(self, inline_query_id: str, results: List[types.InlineQueryResult], *, cache_time: Optional[int] = None, is_personal: Optional[bool] = None, next_offset: Optional[str] = None, button: Optional[types.InlineQueryResultsButton] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerInlineQuery', _payload))
+        return await self.request(make_request('answerInlineQuery', _payload))
 
     async def send_invoice(self, chat_id: Union[int, str], title: str, description: str, payload: str, currency: str, prices: List[types.LabeledPrice], *, message_thread_id: Optional[int] = None, direct_messages_topic_id: Optional[int] = None, provider_token: Optional[str] = None, max_tip_amount: Optional[int] = None, suggested_tip_amounts: Optional[List[int]] = None, start_parameter: Optional[str] = None, provider_data: Optional[str] = None, photo_url: Optional[str] = None, photo_size: Optional[int] = None, photo_width: Optional[int] = None, photo_height: Optional[int] = None, need_name: Optional[bool] = None, need_phone_number: Optional[bool] = None, need_email: Optional[bool] = None, need_shipping_address: Optional[bool] = None, send_phone_number_to_provider: Optional[bool] = None, send_email_to_provider: Optional[bool] = None, is_flexible: Optional[bool] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, suggested_post_parameters: Optional[types.SuggestedPostParameters] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendInvoice', _payload))
+        return await self.request(make_request('sendInvoice', _payload))
 
     async def create_invoice_link(self, title: str, description: str, payload: str, currency: str, prices: List[types.LabeledPrice], *, business_connection_id: Optional[str] = None, provider_token: Optional[str] = None, subscription_period: Optional[int] = None, max_tip_amount: Optional[int] = None, suggested_tip_amounts: Optional[List[int]] = None, provider_data: Optional[str] = None, photo_url: Optional[str] = None, photo_size: Optional[int] = None, photo_width: Optional[int] = None, photo_height: Optional[int] = None, need_name: Optional[bool] = None, need_phone_number: Optional[bool] = None, need_email: Optional[bool] = None, need_shipping_address: Optional[bool] = None, send_phone_number_to_provider: Optional[bool] = None, send_email_to_provider: Optional[bool] = None, is_flexible: Optional[bool] = None) -> str:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('createInvoiceLink', _payload))
+        return await self.request(make_request('createInvoiceLink', _payload))
 
     async def answer_shipping_query(self, shipping_query_id: str, ok: bool, *, shipping_options: Optional[List[types.ShippingOption]] = None, error_message: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerShippingQuery', _payload))
+        return await self.request(make_request('answerShippingQuery', _payload))
 
     async def answer_pre_checkout_query(self, pre_checkout_query_id: str, ok: bool, *, error_message: Optional[str] = None) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('answerPreCheckoutQuery', _payload))
+        return await self.request(make_request('answerPreCheckoutQuery', _payload))
 
     async def get_my_star_balance(self) -> types.StarAmount:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getMyStarBalance', _payload))
+        return await self.request(make_request('getMyStarBalance', _payload))
 
     async def get_star_transactions(self, *, offset: Optional[int] = None, limit: Optional[int] = None) -> types.StarTransactions:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getStarTransactions', _payload))
+        return await self.request(make_request('getStarTransactions', _payload))
 
     async def refund_star_payment(self, user_id: int, telegram_payment_charge_id: str) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('refundStarPayment', _payload))
+        return await self.request(make_request('refundStarPayment', _payload))
 
     async def edit_user_star_subscription(self, user_id: int, telegram_payment_charge_id: str, is_canceled: bool) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('editUserStarSubscription', _payload))
+        return await self.request(make_request('editUserStarSubscription', _payload))
 
     async def set_passport_data_errors(self, user_id: int, errors: List[types.PassportElementError]) -> bool:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setPassportDataErrors', _payload))
+        return await self.request(make_request('setPassportDataErrors', _payload))
 
     async def send_game(self, chat_id: Union[int, str], game_short_name: str, *, business_connection_id: Optional[str] = None, message_thread_id: Optional[int] = None, disable_notification: Optional[bool] = None, protect_content: Optional[bool] = None, allow_paid_broadcast: Optional[bool] = None, message_effect_id: Optional[str] = None, reply_parameters: Optional[types.ReplyParameters] = None, reply_markup: Optional[types.InlineKeyboardMarkup] = None) -> types.Message:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('sendGame', _payload))
+        return await self.request(make_request('sendGame', _payload))
 
     async def set_game_score(self, user_id: int, score: int, *, force: Optional[bool] = None, disable_edit_message: Optional[bool] = None, chat_id: Optional[int] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None) -> Union[types.Message, bool]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('setGameScore', _payload))
+        return await self.request(make_request('setGameScore', _payload))
 
     async def get_game_high_scores(self, user_id: int, *, chat_id: Optional[int] = None, message_id: Optional[int] = None, inline_message_id: Optional[str] = None) -> List[types.GameHighScore]:
         _payload = {key: value for key, value in locals().items() if key != "self" and value is not None}
-        return await self.request(Request('getGameHighScores', _payload))
+        return await self.request(make_request('getGameHighScores', _payload))
 

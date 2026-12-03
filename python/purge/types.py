@@ -1,4 +1,5 @@
 from typing import Any, List, Union, TypedDict
+from .files import InputFile as _InputFile
 
 Update = TypedDict('Update', {
     'update_id': 'int',
@@ -1872,8 +1873,8 @@ InputMedia = TypedDict('InputMedia', {
 
 InputMediaAnimation = TypedDict('InputMediaAnimation', {
     'type': 'str',
-    'media': 'str',
-    'thumbnail': 'str',
+    'media': 'Union[str, _InputFile]',
+    'thumbnail': 'Union[str, _InputFile]',
     'caption': 'str',
     'parse_mode': 'str',
     'caption_entities': 'List[MessageEntity]',
@@ -1886,8 +1887,8 @@ InputMediaAnimation = TypedDict('InputMediaAnimation', {
 
 InputMediaAudio = TypedDict('InputMediaAudio', {
     'type': 'str',
-    'media': 'str',
-    'thumbnail': 'str',
+    'media': 'Union[str, _InputFile]',
+    'thumbnail': 'Union[str, _InputFile]',
     'caption': 'str',
     'parse_mode': 'str',
     'caption_entities': 'List[MessageEntity]',
@@ -1898,8 +1899,8 @@ InputMediaAudio = TypedDict('InputMediaAudio', {
 
 InputMediaDocument = TypedDict('InputMediaDocument', {
     'type': 'str',
-    'media': 'str',
-    'thumbnail': 'str',
+    'media': 'Union[str, _InputFile]',
+    'thumbnail': 'Union[str, _InputFile]',
     'caption': 'str',
     'parse_mode': 'str',
     'caption_entities': 'List[MessageEntity]',
@@ -1913,7 +1914,7 @@ InputMediaLink = TypedDict('InputMediaLink', {
 
 InputMediaLivePhoto = TypedDict('InputMediaLivePhoto', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
     'photo': 'str',
     'caption': 'str',
     'parse_mode': 'str',
@@ -1931,7 +1932,7 @@ InputMediaLocation = TypedDict('InputMediaLocation', {
 
 InputMediaPhoto = TypedDict('InputMediaPhoto', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
     'caption': 'str',
     'parse_mode': 'str',
     'caption_entities': 'List[MessageEntity]',
@@ -1941,7 +1942,7 @@ InputMediaPhoto = TypedDict('InputMediaPhoto', {
 
 InputMediaSticker = TypedDict('InputMediaSticker', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
     'emoji': 'str',
 }, total=False)
 
@@ -1959,9 +1960,9 @@ InputMediaVenue = TypedDict('InputMediaVenue', {
 
 InputMediaVideo = TypedDict('InputMediaVideo', {
     'type': 'str',
-    'media': 'str',
-    'thumbnail': 'str',
-    'cover': 'str',
+    'media': 'Union[str, _InputFile]',
+    'thumbnail': 'Union[str, _InputFile]',
+    'cover': 'Union[str, _InputFile]',
     'start_timestamp': 'int',
     'caption': 'str',
     'parse_mode': 'str',
@@ -1976,7 +1977,7 @@ InputMediaVideo = TypedDict('InputMediaVideo', {
 
 InputMediaVoiceNote = TypedDict('InputMediaVoiceNote', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
     'caption': 'str',
     'parse_mode': 'str',
     'caption_entities': 'List[MessageEntity]',
@@ -1991,20 +1992,20 @@ InputPaidMedia = TypedDict('InputPaidMedia', {
 
 InputPaidMediaLivePhoto = TypedDict('InputPaidMediaLivePhoto', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
     'photo': 'str',
 }, total=False)
 
 InputPaidMediaPhoto = TypedDict('InputPaidMediaPhoto', {
     'type': 'str',
-    'media': 'str',
+    'media': 'Union[str, _InputFile]',
 }, total=False)
 
 InputPaidMediaVideo = TypedDict('InputPaidMediaVideo', {
     'type': 'str',
-    'media': 'str',
-    'thumbnail': 'str',
-    'cover': 'str',
+    'media': 'Union[str, _InputFile]',
+    'thumbnail': 'Union[str, _InputFile]',
+    'cover': 'Union[str, _InputFile]',
     'start_timestamp': 'int',
     'width': 'int',
     'height': 'int',

@@ -41,14 +41,16 @@ impl Client {
     }
 
     pub async fn call<T: Serialize + ?Sized>(&self, method: &str, payload: &T) -> Result<Value> {
-        self.inner.call(method, payload, None).await
+        self.inner.call(method, payload, None, &[]).await
     }
     pub async fn get_updates(&self, payload: &GetUpdates) -> Result<Value> {
         let timeout = self
             .inner
             .timeout
             .saturating_add(Duration::from_secs(payload.timeout.unwrap_or(0)));
-        self.inner.call("getUpdates", payload, Some(timeout)).await
+        self.inner
+            .call("getUpdates", payload, Some(timeout), &[])
+            .await
     }
 }
 
@@ -58,6 +60,7 @@ impl ClientInner {
         method: &str,
         payload: &T,
         timeout: Option<Duration>,
+        files: &[(String, String, Vec<u8>)],
     ) -> Result<Value> {
         let url = format!(
             "{}/bot{}/{}",
@@ -65,7 +68,29 @@ impl ClientInner {
             self.token,
             method
         );
-        let mut request = self.http.post(url).json(payload);
+        let mut request = self.http.post(url);
+        if files.is_empty() {
+            request = request.json(payload);
+        } else {
+            let value = serde_json::to_value(payload).map_err(Error::Decode)?;
+            let fields = value
+                .as_object()
+                .ok_or_else(|| Error::Python("multipart payload must be an object".into()))?;
+            let mut form = reqwest::multipart::Form::new();
+            for (key, value) in fields {
+                let text = match value {
+                    Value::String(text) => text.clone(),
+                    _ => value.to_string(),
+                };
+                form = form.text(key.clone(), text);
+            }
+            for (name, filename, bytes) in files {
+                let part =
+                    reqwest::multipart::Part::bytes(bytes.clone()).file_name(filename.clone());
+                form = form.part(name.clone(), part);
+            }
+            request = request.multipart(form);
+        }
         if let Some(timeout) = timeout {
             request = request.timeout(timeout);
         }
@@ -178,8 +203,9 @@ impl Bot {
         let client = self.client.clone();
         let method = request.method.clone();
         let payload = request.payload.clone();
+        let files = request.files.clone();
         future_to_py(py, async move {
-            let value = client.call(&method, &payload).await?;
+            let value = client.inner.call(&method, &payload, None, &files).await?;
             Python::attach(|py| crate::util::serialization::json_to_py(py, &value))
         })
     }
