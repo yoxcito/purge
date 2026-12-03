@@ -71,3 +71,5 @@ docs/_build/
 
 # Pyenv
 .python-version
+
+/PURGE_CHECKLIST.md
