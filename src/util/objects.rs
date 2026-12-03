@@ -9,8 +9,11 @@ pub struct User {
     pub id: i64,
     pub is_bot: bool,
     pub first_name: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub language_code: Option<String>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -21,9 +24,13 @@ pub struct Chat {
     pub id: i64,
     #[serde(rename = "type")]
     pub kind: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -34,7 +41,9 @@ pub struct Message {
     pub message_id: i64,
     pub date: i64,
     pub chat: Chat,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub from: Option<User>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -43,9 +52,13 @@ pub struct Message {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Update {
     pub update_id: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<Message>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub edited_message: Option<Message>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub channel_post: Option<Message>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub callback_query: Option<Value>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,

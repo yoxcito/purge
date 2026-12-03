@@ -14,7 +14,7 @@ async def echo(update):
 
 async def main():
     me = await bot.get_me()
-    print(f"Started @{me.username} (echo bot)")
+    print(f"Started @{me.get('username', 'unknown')} (echo bot)")
     await bot.run_polling()
 
 

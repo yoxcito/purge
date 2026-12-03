@@ -23,7 +23,7 @@ asyncio.run(main())
 
 The `filter` factory supports `command`, `prefix`, `text_contains`, `new_message`, `edited_message`, `callback_query`, and `any`; combine filters with `&`, `|`, and `~`. Use `@bot.on_update(filter.callback_query())` to handle callbacks, or `@bot.on_update()` for all updates. Handlers may be synchronous or asynchronous. `bot.stop()` requests that polling stop after the current request finishes.
 
-Generated Bot API methods are available on `Bot` using snake_case names. They return JSON values, with Telegram objects represented as dictionaries. Their signatures and the `TypedDict` models in `purge.types` are generated from the schema. The existing `send_message`, `get_me`, and `get_updates` methods return native wrapper objects instead.
+Generated Bot API methods are available on `Bot` using snake_case names. They return JSON values, with Telegram objects represented as dictionaries. Their signatures and the `TypedDict` models in `purge.types` are generated from the schema. All Bot API methods, including `send_message`, `get_me`, and `get_updates`, return dictionaries for Telegram objects. Updates passed to handlers retain attribute-based wrappers.
 
 ```python
 await bot.delete_message(chat_id=123, message_id=456)
@@ -69,7 +69,7 @@ await state.update_data(attempts=1)
 await state.clear()
 ```
 
-To inject state into a handler, construct `Bot(token, storage=storage)` and register a handler with `@bot.state_handler("waiting_for_name", event_filter=filter.new_message())`. The callback receives `(update, state)`. Pass `None` as the state to handle users with no current state. State handlers require updates with a chat and user; state checks and handler execution are not serialized across concurrent webhook requests.
+To inject state into a handler, construct `Bot(token, storage=storage)` and register a handler with `@bot.state_handler("waiting_for_name", event_filter=filter.new_message())`. The callback receives `(update, state)`. Pass `None` as the state to handle users with no current state. State handlers require updates with a chat and user; webhook updates for the same chat and user are serialized within a single `Bot` instance. Different users can run concurrently. Multiple processes or Bot instances need external coordination.
 
 ## Development
 

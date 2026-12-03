@@ -1,5 +1,7 @@
 """Async Telegram Bot API client."""
+import asyncio
 import inspect
+from weakref import WeakValueDictionary
 from functools import wraps
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
 
@@ -9,6 +11,7 @@ from ._native import (
 )
 from ._native import Bot as _Bot
 from ._methods import Methods
+from . import types
 from .files import InputFile
 from .fsm import FSMContext, MemoryStorage, Storage
 from .webhook import Webhook
@@ -18,29 +21,42 @@ class Bot(Methods):
     def __init__(self, token: str, *, api_url: str = 'https://api.telegram.org',
                  request_timeout: float = 30.0, storage: Optional[Storage] = None) -> None:
         self.storage = storage
+        self._state_locks: WeakValueDictionary = WeakValueDictionary()
         self._bot = _Bot(token, api_url=api_url, request_timeout=request_timeout)
 
     def request(self, request: Request) -> Awaitable[Any]:
         return self._bot.request(request)
 
-    def send_message(self, chat_id: Union[int, str], text: str, *,
+    async def send_message(self, chat_id: Union[int, str], text: str, *,
                      parse_mode: Optional[Union[str, ParseMode]] = None,
                      disable_notification: Optional[bool] = None,
                      protect_content: Optional[bool] = None,
-                     reply_markup: Optional[Dict[str, Any]] = None) -> Awaitable[PyMessage]:
-        return self._bot.send_message(chat_id, text, parse_mode=parse_mode,
-                                      disable_notification=disable_notification,
-                                      protect_content=protect_content, reply_markup=reply_markup)
+                     reply_markup: Optional[Dict[str, Any]] = None) -> types.Message:
+        message = await self._bot.send_message(chat_id, text, parse_mode=parse_mode,
+                                               disable_notification=disable_notification,
+                                               protect_content=protect_content, reply_markup=reply_markup)
+        return message.to_dict()
 
-    def get_me(self) -> Awaitable[PyUser]:
-        return self._bot.get_me()
+    async def get_me(self) -> types.BotFullInfo:
+        user = await self._bot.get_me()
+        return user.to_dict()
 
-    def get_updates(self, *, offset: Optional[int] = None, limit: Optional[int] = None,
-                    timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> Awaitable[List[PyUpdate]]:
-        return self._bot.get_updates(offset=offset, limit=limit, timeout=timeout, allowed_updates=allowed_updates)
+    async def get_updates(self, *, offset: Optional[int] = None, limit: Optional[int] = None,
+                    timeout: int = 30, allowed_updates: Optional[List[str]] = None) -> List[types.Update]:
+        updates = await self._bot.get_updates(offset=offset, limit=limit, timeout=timeout, allowed_updates=allowed_updates)
+        return [update.to_dict() for update in updates]
 
-    def feed_update(self, update: Dict[str, Any]) -> Awaitable[None]:
-        return self._bot.feed_update(update)
+    async def feed_update(self, update: Dict[str, Any]) -> None:
+        key = _state_key(update) if self.storage is not None else None
+        if key is None:
+            await self._bot.feed_update(update)
+            return
+        lock = self._state_locks.get(key)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._state_locks[key] = lock
+        async with lock:
+            await self._bot.feed_update(update)
 
     def new_message(self, event_filter: Optional[Filter] = None) -> Callable[..., Any]:
         return self._bot.new_message(event_filter)
@@ -82,3 +98,22 @@ class Bot(Methods):
 
     def stop(self) -> None:
         self._bot.stop()
+
+
+def _state_key(update: Dict[str, Any]) -> Optional[tuple]:
+    message = update.get('message') or update.get('edited_message')
+    query = update.get('callback_query')
+    if isinstance(message, dict):
+        chat, user = message.get('chat'), message.get('from')
+    elif isinstance(query, dict):
+        message = query.get('message')
+        chat = message.get('chat') if isinstance(message, dict) else None
+        user = query.get('from')
+    else:
+        return None
+    if not isinstance(chat, dict) or not isinstance(user, dict):
+        return None
+    chat_id, user_id = chat.get('id'), user.get('id')
+    if not isinstance(chat_id, int) or not isinstance(user_id, int):
+        return None
+    return chat_id, user_id

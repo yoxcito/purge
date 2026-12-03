@@ -37,3 +37,52 @@ class WebhookTests(unittest.TestCase):
         for token in ('', 'bad token', 'é', 'a' * 257):
             with self.subTest(token=token), self.assertRaises(ValueError):
                 Webhook(Bot('token'), secret_token=token)
+
+
+class WebhookStateConcurrencyTests(unittest.TestCase):
+    def test_same_user_serialized_other_users_can_run(self):
+        from purge import FSMContext, MemoryStorage
+
+        async def run():
+            storage = MemoryStorage()
+            bot = Bot('token', storage=storage)
+            app = Webhook(bot, secret_token='secret')
+            entered = asyncio.Event()
+            release = asyncio.Event()
+            other_done = asyncio.Event()
+            seen = []
+
+            @bot.state_handler('waiting', event_filter=filter.new_message())
+            async def handle(update, state):
+                user = update.message.from_user.id
+                seen.append(user)
+                if user == 1:
+                    entered.set()
+                    await release.wait()
+                else:
+                    other_done.set()
+                await state.set_state('done')
+
+            async def send(user, update_id):
+                body = json.dumps({'update_id': update_id, 'message': {
+                    'message_id': update_id, 'date': 1, 'chat': {'id': 5, 'type': 'private'},
+                    'from': {'id': user, 'is_bot': False, 'first_name': 'A'}}}).encode()
+                async def receive():
+                    return {'type': 'http.request', 'body': body}
+                async def respond(message):
+                    pass
+                await app({'type': 'http', 'method': 'POST', 'headers': [
+                    (b'x-telegram-bot-api-secret-token', b'secret')]}, receive, respond)
+
+            await FSMContext(storage, chat_id=5, user_id=1).set_state('waiting')
+            await FSMContext(storage, chat_id=5, user_id=2).set_state('waiting')
+            first = asyncio.create_task(send(1, 1))
+            await asyncio.wait_for(entered.wait(), 2)
+            second = asyncio.create_task(send(1, 2))
+            other = asyncio.create_task(send(2, 3))
+            await asyncio.wait_for(other_done.wait(), 2)
+            self.assertEqual(seen, [1, 2])
+            release.set()
+            await asyncio.gather(first, second, other)
+            self.assertEqual(seen, [1, 2])
+        asyncio.run(run())
